@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.fragment.upcoming.UpcomingTripFragment">
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/upcoming_trip_rv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layoutAnimation="@anim/layout_animation_from_bottom"
+        android:orientation="vertical" />
+
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:visibility="gone" />
+    <!--    Added by Ashish-->
+    <ImageView
+        android:id="@+id/loadingImage"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:src="@drawable/delivery_truck1"
+        android:layout_centerInParent="true"/>
+    <!--    End of ui addition-->
+    <include layout="@layout/error_layout" />
+
+</RelativeLayout>

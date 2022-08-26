@@ -1,0 +1,12 @@
+package com.movinggoods.partner.ui.activity.earnings;
+
+
+import com.movinggoods.partner.base.MvpView;
+import com.movinggoods.partner.data.network.model.EarningsList;
+
+public interface EarningsIView extends MvpView {
+
+    void onSuccess(EarningsList earningsLists);
+
+    void onError(Throwable e);
+}

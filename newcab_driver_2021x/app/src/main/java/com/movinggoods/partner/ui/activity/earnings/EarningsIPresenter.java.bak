@@ -1,0 +1,9 @@
+package com.movinggoods.partner.ui.activity.earnings;
+
+
+import com.movinggoods.partner.base.MvpPresenter;
+
+public interface EarningsIPresenter<V extends EarningsIView> extends MvpPresenter<V> {
+
+    void getEarnings();
+}
