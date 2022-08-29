@@ -197,16 +197,29 @@
                     android:textColor="@color/colorPrimaryText"
                     android:textSize="14sp" />
 
+<!--Commented by Manisha Date - 29/08/2022-->
+<!--                <EditText-->
+<!--                    android:id="@+id/txtVehicleNumber"-->
+<!--                    android:layout_width="match_parent"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:hint="Vehicle Number"-->
+<!--                    android:inputType="text"-->
+<!--                    android:textColor="@color/colorPrimaryText"-->
+<!--                    android:textSize="16sp"-->
+<!--                    tools:ignore="TextFields" />-->
+<!--End Of Comment-->
 
+                <!--Added by Manisha Date - 29/08/2022 reason- To change place holder-->
                 <EditText
                     android:id="@+id/txtVehicleNumber"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="Vehicle Number"
+                    android:hint="Ex : CG04DD1111"
                     android:inputType="text"
                     android:textColor="@color/colorPrimaryText"
                     android:textSize="16sp"
                     tools:ignore="TextFields" />
+                <!--End of added code-->
 
             </LinearLayout>
 

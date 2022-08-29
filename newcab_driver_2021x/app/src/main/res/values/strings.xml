@@ -331,7 +331,13 @@
     <string name="car_number">Vehicle Number</string>
     <string name="invalid_service_type">Please select service type</string>
     <string name="invalid_car_model">Please enter car model</string>
-    <string name="invalid_car_number">Please enter car number</string>
+<!--    Commented by Manisha Date-29/08/2022-->
+<!--    <string name="invalid_car_number">Please enter car number</string>-->
+
+    <!--    Added by Manisha Date-29/08/2022-->
+    <string name="invalid_car_number">Please enter Vehicle number</string>
+    <string name="inappropriate_vehicle_number">Please enter valid Vehicle number</string>
+
     <string name="invalid_phone_number">Please enter valid Mobile Number.</string>
     <!--Added by-Ashish on 10-06-2022    -->
     <string name="valid_phone_number_length">Please enter valid 10 digit phone number</string>

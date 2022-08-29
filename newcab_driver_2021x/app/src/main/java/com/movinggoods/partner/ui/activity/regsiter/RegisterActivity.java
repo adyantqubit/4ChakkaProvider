@@ -381,9 +381,23 @@ public class RegisterActivity extends BaseActivity implements RegisterIView {
         } else if (txtVehicleNumber.getText().toString().trim().isEmpty()) {
             txtVehicleNumber.setError(getString(R.string.invalid_car_number));
             txtVehicleNumber.requestFocus();
-           // Toasty.error(this, getString(R.string.invalid_car_number), Toast.LENGTH_SHORT, true).show();
+            // Toasty.error(this, getString(R.string.invalid_car_number), Toast.LENGTH_SHORT, true).show();
             return false;
-        } else if (Dob.getText().toString().trim().isEmpty()) {
+        }
+        /**
+        * Added by Manisha Date-29/08/2022
+        * Reason - To validate Vehicle number
+        */
+        else if (!txtVehicleNumber.getText().toString().matches("^[a-zA-Z]{2}[0-9]{2}[a-zA-Z]{1,2}[0-9]{4}$")){
+            txtVehicleNumber.setError(getString(R.string.inappropriate_vehicle_number));
+            txtVehicleNumber.requestFocus();
+             //Toasty.error(this, getString(R.string.inappropriate_vehicle_number), Toast.LENGTH_SHORT, true).show();
+            return false;
+        }
+        /**
+         * Completion of added code
+         */
+        else if (Dob.getText().toString().trim().isEmpty()) {
             Dob.setError("Please enter date of birth ");
             Dob.requestFocus();
             Toasty.error(this, "Please enter date of birth ", Toast.LENGTH_SHORT, true).show();
