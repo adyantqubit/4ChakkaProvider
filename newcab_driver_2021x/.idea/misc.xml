@@ -101,7 +101,13 @@
         <entry key="..\:/work/ASL  Proj/New/newcab_driver_2021x/app/src/main/res/menu/trip_help_menu.xml" value="0.2296875" />
         <entry key="..\:/work/ASL  Proj/New/newcab_driver_2021x/app/src/main/res/mipmap-anydpi-v26/ic_launcher_3.xml" value="0.148" />
         <entry key="..\:/work/Android Workspace/New/newcab_driver_2021x/app/src/main/res/layout/activity_past_trip_detail.xml" value="0.33" />
+        <entry key="..\:/work/Android Workspace/New/newcab_driver_2021x/app/src/main/res/layout/activity_register.xml" value="0.5" />
+        <entry key="..\:/work/Android Workspace/New/newcab_driver_2021x/app/src/main/res/layout/activity_wallet.xml" value="0.22" />
+        <entry key="..\:/work/Android Workspace/New/newcab_driver_2021x/app/src/main/res/layout/activity_wallet_detail.xml" value="0.18" />
         <entry key="..\:/work/Android Workspace/New/newcab_driver_2021x/app/src/main/res/layout/fragment_invoice_dialog.xml" value="0.33" />
+        <entry key="..\:/work/Android Workspace/New/newcab_driver_2021x/app/src/main/res/layout/fragment_invoice_show_dialog.xml" value="0.22" />
+        <entry key="..\:/work/Android Workspace/New/newcab_driver_2021x/app/src/main/res/layout/fragment_status_flow.xml" value="0.25" />
+        <entry key="..\:/work/Android Workspace/New/newcab_driver_2021x/app/src/main/res/layout/list_item_wallet.xml" value="0.33" />
         <entry key="..\:/work/Android Workspace/New/newcab_driver_2021x/app/src/main/res/menu/trip_help_menu.xml" value="0.20416666666666666" />
       </map>
     </option>

@@ -39,6 +39,11 @@ public class InvoiceDialogFragment extends BaseFragment implements InvoiceDialog
     TextView bookingId;
     @BindView(R.id.tv_total_distance)
     TextView tv_total_distance;
+
+    //Added by Manisha Date-29/08/2022
+    @BindView(R.id.tax_amt)
+    TextView tax_amt;
+    //End of Added code
 //    @BindView(R.id.total_amount)
 //    TextView totalAmount;
 
@@ -94,10 +99,15 @@ public class InvoiceDialogFragment extends BaseFragment implements InvoiceDialog
             Request_ datum = DATUM;
             bookingId.setText(datum.getBookingId());
 
-double d=datum.getDistance();
-            //Added on Date - 22/08/2022
+            double d=datum.getDistance();
+            //Added by Manisha Date - 22/08/2022
             tv_total_distance.setText(""+datum.getDistance()+" km");
             //End of added code
+
+            //Added on Manisha Date - 29/08/2022 Reason-To show tax on invoice
+            tax_amt.setText(""+datum.getPayment().getTax());
+            //End of added code
+
             //TODO ALLAN - Alterações débito na máquina e voucher
             if(datum.getPaymentMode().equals("CASH")){
                 lblPaymentType.setText("CASH");

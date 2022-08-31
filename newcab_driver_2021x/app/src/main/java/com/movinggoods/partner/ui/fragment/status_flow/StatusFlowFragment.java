@@ -56,6 +56,8 @@ import static com.movinggoods.partner.MvpApplication.DATUM;
 import static com.movinggoods.partner.MvpApplication.mLastKnownLocation;
 
 public class StatusFlowFragment extends BaseFragment implements StatusFlowIView {
+    @BindView(R.id.recLayout)
+    LinearLayout recLayout;
 
     protected boolean waitingTimeStatus;
     @BindView(R.id.user_name)
@@ -64,6 +66,8 @@ public class StatusFlowFragment extends BaseFragment implements StatusFlowIView 
     AppCompatRatingBar userRating;
     @BindView(R.id.imgCall)
     ImageView imgCall;
+    @BindView(R.id.imgCallReceiver)
+    ImageView imgCallReceiver;
     @BindView(R.id.btnCancel)
     Button btnCancel;
     @BindView(R.id.btnStatus)
@@ -220,6 +224,10 @@ public class StatusFlowFragment extends BaseFragment implements StatusFlowIView 
         tripResponse = MvpApplication.tripResponse;
 
         if (data != null && data.getStatus() != null) {
+            String rec=data.getReceiver_contact();
+            if(rec==null || rec.trim().equals("")){
+                recLayout.setVisibility(View.GONE);
+            }
             Utilities.printV("data===>", data.getStatus());
             LatLng currentLocation;
             changeFlow(data.getStatus());
@@ -248,13 +256,18 @@ public class StatusFlowFragment extends BaseFragment implements StatusFlowIView 
 
     }
 
-    @OnClick({R.id.imgCall, R.id.sos, R.id.btnCancel, R.id.btnStatus, R.id.imgMsg, R.id.btWaitingTime})
+    @OnClick({R.id.imgCall,R.id.imgCallReceiver, R.id.sos, R.id.btnCancel, R.id.btnStatus, R.id.imgMsg, R.id.btWaitingTime})
     public void onViewClicked(View view) {
         switch (view.getId()) {
             case R.id.imgCall:
                 Intent intent = new Intent(Intent.ACTION_DIAL);
                 intent.setData(Uri.parse("tel:" + data.getUser().getMobile()));
                 startActivity(intent);
+                break;
+            case R.id.imgCallReceiver:
+                Intent intent1 = new Intent(Intent.ACTION_DIAL);
+                intent1.setData(Uri.parse("tel:" +data.getReceiver_contact()));
+                startActivity(intent1);
                 break;
             case R.id.sos:
                 sos();

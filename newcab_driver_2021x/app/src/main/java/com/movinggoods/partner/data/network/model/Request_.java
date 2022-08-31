@@ -5,6 +5,10 @@ import com.google.gson.annotations.SerializedName;
 
 public class Request_ {
 
+    @SerializedName("receiver_contact")
+    @Expose
+    private String receiver_contact;
+
     @SerializedName("id")
     @Expose
     private int id;
@@ -171,7 +175,9 @@ public class Request_ {
     private UserGetResponse user;
     @SerializedName("payment")
     @Expose
+
     private Payment payment;
+
 
     public int getId() {
         return id;
@@ -502,5 +508,13 @@ public class Request_ {
 
     public void setIsScheduled(String isScheduled) {
         this.isScheduled = isScheduled;
+    }
+
+    public String getReceiver_contact() {
+        return receiver_contact;
+    }
+
+    public void setReceiver_contact(String receiver_contact) {
+        this.receiver_contact = receiver_contact;
     }
 }
