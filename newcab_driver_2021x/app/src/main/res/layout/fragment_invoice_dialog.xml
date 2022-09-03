@@ -136,7 +136,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:padding="@dimen/_7sdp">
+            android:padding="@dimen/_7sdp"
+            android:visibility="gone">
+<!--    Tax section hidden by Manisha Date - 01/09/2022-->
 
             <TextView
                 android:layout_width="0dp"

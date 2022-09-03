@@ -87,7 +87,7 @@ public class CancelDialogFragment extends BaseBottomSheetDialogFragment implemen
     private void addCommonReason() {
         //Common reason added here
         CancelResponse commonReason = new CancelResponse();
-        commonReason.setReason("Autre motif");
+        commonReason.setReason("Other Reason");
         commonReason.setType("PROVIDER");
         commonReason.setStatus(1);
         commonReason.setId(0);
