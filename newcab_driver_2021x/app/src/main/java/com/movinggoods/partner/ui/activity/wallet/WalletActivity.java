@@ -199,7 +199,7 @@ public class WalletActivity extends BaseActivity implements WalletIView {
 
     public void onPaymentSuccess(String razorpayPaymentID) {
         try {
-            Toast.makeText(this, "Payment Successful: " + razorpayPaymentID, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Payment Successful " , Toast.LENGTH_SHORT).show();
             addMoney2();
         } catch (Exception e) {
             Log.e(TAG, "Exception in onPaymentSuccess", e);
