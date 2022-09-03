@@ -224,14 +224,14 @@ public class MainActivity extends BaseActivity implements
 
     private boolean isStarted=false;
     private boolean isPickecup=false;
-    static boolean isActivityOpen=false;
+//    static boolean isActivityOpen=false;
 
-    public static boolean isActivityOpen(){
-        return MainActivity.isActivityOpen;
-    }
-    public static void isActivityOpen(boolean flag){
-        isActivityOpen=flag;
-    }
+//    public static boolean isActivityOpen(){
+//        return MainActivity.isActivityOpen;
+//    }
+//    public static void isActivityOpen(boolean flag){
+//        isActivityOpen=flag;
+//    }
 
     private BroadcastReceiver myReceiver = new BroadcastReceiver() {
         @Override
@@ -1623,7 +1623,7 @@ public class MainActivity extends BaseActivity implements
 
     @Override
     public void onBackPressed() {
-        MainActivity.isActivityOpen(false);
+        //MainActivity.isActivityOpen(false);
         super.onBackPressed();
     }
 

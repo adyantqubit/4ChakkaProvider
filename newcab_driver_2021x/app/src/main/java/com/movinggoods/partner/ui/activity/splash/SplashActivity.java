@@ -154,13 +154,13 @@ int i=0;
             public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
                 super.onAuthenticationSucceeded(result);
                 Toast.makeText(SplashActivity.this, "onAuthenticationSucceeded", Toast.LENGTH_SHORT).show();
-                if(MainActivity.isActivityOpen()==false) {
-                    MainActivity.isActivityOpen(true);
+//                if(MainActivity.isActivityOpen()==false) {
+//                    MainActivity.isActivityOpen(true);
                     startActivity(new Intent(activity(), MainActivity.class));
                     finish();
-                }else {
-                    finish();
-                }
+//                }else {
+//                    finish();
+//                }
 
             }
 
@@ -218,14 +218,14 @@ int i=0;
 
 
 
-            if(MainActivity.isActivityOpen()==false) {
+//            if(MainActivity.isActivityOpen()==false) {
                // Toast.makeText(this, "opening MainActivity", Toast.LENGTH_SHORT).show();
                 startActivity(new Intent(activity(), MainActivity.class));
-                MainActivity.isActivityOpen(true);
+                //MainActivity.isActivityOpen(true);
                 finish();
-            }else {
-                finish();
-            }
+//            }else {
+//                finish();
+//            }
         }
         else
             startActivity(new Intent(activity(), WelcomeActivityNew.class));
@@ -279,16 +279,16 @@ int i=0;
         }
         LocaleHelper.setLocale(getApplicationContext(), language);
         Toast.makeText(this, "onLanguageChanged", Toast.LENGTH_SHORT).show();
-        if(MainActivity.isActivityOpen()==false) {
-            MainActivity.isActivityOpen(true);
+//        if(MainActivity.isActivityOpen()==false) {
+//            MainActivity.isActivityOpen(true);
             Intent intent = new Intent(this, MainActivity.class);
             startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK |
                     Intent.FLAG_ACTIVITY_NEW_TASK));
             this.overridePendingTransition(R.anim.rotate_in, R.anim.rotate_out);
             finish();
-        }else {
-            finish();
-        }
+//        }else {
+//            finish();
+//        }
 
     }
     @BindView(R.id.english)
