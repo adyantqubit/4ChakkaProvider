@@ -381,7 +381,7 @@ public class RegisterActivity extends BaseActivity implements RegisterIView {
         } else if (txtVehicleNumber.getText().toString().trim().isEmpty()) {
             txtVehicleNumber.setError(getString(R.string.invalid_car_number));
             txtVehicleNumber.requestFocus();
-            // Toasty.error(this, getString(R.string.invalid_car_number), Toast.LENGTH_SHORT, true).show();
+           // Toasty.error(this, getString(R.string.invalid_car_number), Toast.LENGTH_SHORT, true).show();
             return false;
         }
         /**
@@ -571,9 +571,9 @@ public class RegisterActivity extends BaseActivity implements RegisterIView {
             case R.id.back:
                 onBackPressed();
                 break;
-//            case R.id.lblTerms:
-//                //showTermsConditionsDialog();
-//                break;
+            case R.id.lblTerms:
+                showTermsConditionsDialog();
+                break;
         }
     }
 

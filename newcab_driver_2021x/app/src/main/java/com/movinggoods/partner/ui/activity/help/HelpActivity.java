@@ -172,7 +172,7 @@ public class HelpActivity extends BaseActivity implements
                 startActivity(Intent.createChooser(intent, "Send Email"));
                 break;
             case R.id.imgWeb:
-                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://srsride.in/"));
+                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://4chakka.co.in/contact"));
                 startActivity(browserIntent);
                 break;
         }

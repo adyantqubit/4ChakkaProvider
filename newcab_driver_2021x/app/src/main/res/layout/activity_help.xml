@@ -62,7 +62,8 @@
                     android:layout_margin="8dp"
                     android:background="@drawable/round"
                     android:padding="12dp"
-                    app:srcCompat="@drawable/ic_black_envelope" />
+                    app:srcCompat="@drawable/ic_black_envelope"
+                    android:visibility="gone"/>
 
                 <ImageView
                     android:id="@+id/imgWeb"
@@ -81,7 +82,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/clanpro_medium"
                 android:padding="16dp"
-                android:text="@string/our_team_persons_will_contact_you_soon"
+                android:text="@string/support_text"
                 android:textAlignment="center"
                 android:textAppearance="@style/TextAppearance.AppCompat.Body1"
                 android:textColor="@color/colorPrimary" />

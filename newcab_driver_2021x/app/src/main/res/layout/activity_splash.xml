@@ -5,7 +5,7 @@
     android:id="@+id/linearLayout2"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/gadi"
+    android:background="@drawable/chakka_partner_slogen"
     android:layout_gravity="center"
     android:gravity="center"
 tools:context=".ui.activity.splash.SplashActivity">

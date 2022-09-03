@@ -27,14 +27,14 @@ android {
             storePassword 'dvlogistics'
         }
     }
-    compileSdkVersion 30
+    compileSdkVersion 31
     defaultConfig {
         resConfigs "en", "fr","ar"
         applicationId "com.movinggoods.partner"
         minSdkVersion 20
         targetSdkVersion 30
-        versionCode 17
-        versionName "14.3"
+        versionCode 18
+        versionName "14.4"
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         vectorDrawables.useSupportLibrary = true
         multiDexEnabled true
@@ -42,8 +42,6 @@ android {
         applicationIdSuffix '.provider'
 
         resValue "string", "app_name", "4Chakka Provider"
-
-
         resValue "string", "google_key", "AIzaSyCMezIq0k5R-ia1nHlLbq2B9yjv7Ksfovs"
         resValue "string", "FACEBOOK_APP_ID", "962912134217064"
         resValue "string", "fb_login_protocol_scheme", "fb962912134217064"
@@ -51,10 +49,17 @@ android {
         resValue "string", "default_notification_channel_id", "fcm_default_channel_1"
         resValue "string", "google_signin_server_client_id", "57912751053-p7r9pk8g6vc1bki29l5vavquj7ogn1b3.apps.googleusercontent.com"
 //
-        buildConfigField "String", "BASE_URL", '"http://192.168.1.91/cab_service/"'
-        buildConfigField "String", "BASE_IMAGE_URL", '"http://192.168.1.91/cab_service/storage/app/"'
-        buildConfigField "String", "TERMS_CONDITIONS", '"http://192.168.1.91/cab_service/privacyPolicy"'
-        buildConfigField "String", "SITE_URL", '"http://192.168.1.91/cab_service/"'
+        buildConfigField "String", "BASE_URL", '"http://192.168.1.52/cab_service/"'
+        buildConfigField "String", "BASE_IMAGE_URL", '"http://192.168.1.52/cab_service/storage/app/"'
+        //Commented by Ashish on 03-09-2022
+        //Reason Shows privacy policy in terms and conditions
+        //buildConfigField "String", "TERMS_CONDITIONS", '"http://192.168.1.52/cab_service/privacyPolicy"'
+        //End of comment
+        //Added by Ashish on 03-09-2022
+        buildConfigField "String", "TERMS_CONDITIONS", '"http://192.168.1.52/cab_service/tnc"'
+        buildConfigField "String", "PRIVACY_POLICY", '"http://192.168.1.52/cab_service/privacyPolicy"';
+        //End of code addition
+        buildConfigField "String", "SITE_URL", '"http://192.168.1.52/cab_service/"'
 
 //        buildConfigField "String", "BASE_URL", '"https://moreshop.co.in/cab_service/"'
 //        buildConfigField "String", "BASE_IMAGE_URL", '"https://moreshop.co.in/cab_service/storage/app/"'
@@ -62,11 +67,9 @@ android {
 //        buildConfigField "String", "SITE_URL", '"https://moreshop.co.in/cab_service/"'
 
         buildConfigField "String", "google_map_keys", '"AIzaSyCMezIq0k5R-ia1nHlLbq2B9yjv7Ksfovs"'
-
         buildConfigField "String", "DEVICE_TYPE", '"android"'
         buildConfigField "String", "USER_PACKAGE", '"com.movinggoods.app"'
         buildConfigField "String", "FCM_SERRVER_KEY", '"AAAAzVfitpg:APA91bE7DPhjUirOC0kr-xTrcLTFE9DoOBW2HOGW-Eahp39PfU0aVtfBtOvJiUuXsGJsY5YXTpce8KA-5iE5gON6qeMUyd9dNM_jBAhiGyt3IcN5HWHcZrDXTeAYAKHVemuvgmJJ_nKs"'
-
     }
 //Commented by- Ashish    
 //    buildTypes {

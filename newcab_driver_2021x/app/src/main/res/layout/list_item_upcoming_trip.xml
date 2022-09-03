@@ -14,9 +14,9 @@
         <ImageView
             android:id="@+id/static_map"
             android:layout_width="match_parent"
-            android:contentDescription="@string/app_name"
-            android:layout_height="@dimen/_150sdp"
+            android:layout_height="180dp"
             android:background="@drawable/gadi"
+            android:contentDescription="@string/app_name"
             android:scaleType="centerCrop"
             android:transitionName="static_map" />
 

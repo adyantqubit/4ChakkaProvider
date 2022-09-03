@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
 
     android:layout_height="match_parent"
-    android:background="@drawable/gadi">
+    android:background="@drawable/chakka_partner_slogen">
 
     <TextView
         android:id="@+id/tv_loginn"
@@ -13,7 +13,7 @@
         android:layout_height="@dimen/_30sdp"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="40dp"
+        android:layout_marginBottom="100dp"
         android:background="@drawable/button_round_white_strokegey"
         android:elevation="@dimen/_1sdp"
         android:fontFamily="@font/roboto_medium"
@@ -191,7 +191,8 @@
         android:textSize="@dimen/_18ssp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintTop_toTopOf="parent"
+        android:visibility="gone"/>
 
     <ImageView
         android:id="@+id/imageView5"
@@ -246,5 +247,6 @@
         android:textSize="@dimen/_18ssp"
         app:layout_constraintBottom_toTopOf="@+id/tv_loginn"
         app:layout_constraintEnd_toEndOf="@+id/tv_registerry"
-        app:layout_constraintStart_toStartOf="@+id/tv_loginn" />
+        app:layout_constraintStart_toStartOf="@+id/tv_loginn"
+        android:visibility="gone"/>
 </androidx.constraintlayout.widget.ConstraintLayout>

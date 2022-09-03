@@ -1,6 +1,0 @@
-package com.movinggoods.partner.ui.activity.your_trips;
-
-import com.movinggoods.partner.base.MvpView;
-
-public interface YourTripIView extends MvpView {
-}

@@ -36,7 +36,7 @@
                         android:background="@drawable/gadi"
                         android:contentDescription="@string/app_name"
                         android:scaleType="centerCrop"
-                        android:transitionName="static_map" />
+                        android:transitionName="static_map"/>
 
 
                     <LinearLayout

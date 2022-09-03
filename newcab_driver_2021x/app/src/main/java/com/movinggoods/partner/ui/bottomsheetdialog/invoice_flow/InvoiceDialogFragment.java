@@ -111,10 +111,23 @@ public class InvoiceDialogFragment extends BaseFragment implements InvoiceDialog
             //TODO ALLAN - Alterações débito na máquina e voucher
             if(datum.getPaymentMode().equals("CASH")){
                 lblPaymentType.setText("CASH");
-            }else if(datum.getPaymentMode().equals("DEBIT_MACHINE")){
+            }
+            /**
+             * Added by Ashish on 03-09-2022
+             * Reason to show wallet image if full payment shown from waller
+             */
+            else if(datum.getPaymentMode().equals("WALLET")){
+                lblPaymentType.setText("WALLET");
+                paymentModeImg.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.ic_wallet));
+            }
+            /**
+             * End of code addition
+             */
+            else if(datum.getPaymentMode().equals("DEBIT_MACHINE")){
                 lblPaymentType.setText("DEBIT MACHINE");
                 paymentModeImg.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.ic_debit_machine));
-            }else if(datum.getPaymentMode().equals("VOUCHER")) {
+            }
+            else if(datum.getPaymentMode().equals("VOUCHER")) {
                 lblPaymentType.setText("VOUCHER");
                 paymentModeImg.setBackground(ContextCompat.getDrawable(Objects.requireNonNull(getContext()), R.drawable.ic_voucher));
             }else{

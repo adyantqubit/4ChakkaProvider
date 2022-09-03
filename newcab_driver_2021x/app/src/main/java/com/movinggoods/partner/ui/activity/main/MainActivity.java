@@ -731,8 +731,8 @@ public class MainActivity extends BaseActivity implements
                 startActivity(new Intent(this, NotificationManagerActivity.class));
                 break;
             case R.id.nav_help:
-                Toasty.info(getApplicationContext(),"This functionality is in under development",Toast.LENGTH_LONG).show();
-                //startActivity(new Intent(this, HelpActivity.class));
+                //Toasty.info(getApplicationContext(),"This functionality is in under development",Toast.LENGTH_LONG).show();
+                startActivity(new Intent(this, HelpActivity.class));
                 break;
             case R.id.nav_share:
 
