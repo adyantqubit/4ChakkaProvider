@@ -427,9 +427,9 @@
                     android:id="@+id/lblTerms"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/clanpro_narrnews"
+                    android:fontFamily="@font/roboto_medium"
                     android:text="@string/i_have_read_and_agreed_the_n_terms_and_conditions"
-                    android:textColor="@color/colorPrimaryDark"
+                    android:textColor="@color/blue"
                     android:textSize="14sp" />
 
             </LinearLayout>
