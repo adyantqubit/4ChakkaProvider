@@ -923,7 +923,11 @@ public class MainActivity extends BaseActivity implements
 
         if (fragment != null) {
             toshowline=true;
-            hamburgerImg.setVisibility(View.GONE);
+            /**
+             * Commented by Ashish on 05-09-2022
+             * Reason- To show menu all the time
+             */
+            //hamburgerImg.setVisibility(View.GONE);
             FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
             transaction.replace(R.id.container, fragment, fragment.getTag());
             transaction.commitAllowingStateLoss();
