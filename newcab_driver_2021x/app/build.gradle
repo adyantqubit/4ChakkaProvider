@@ -42,19 +42,20 @@ android {
         applicationIdSuffix '.provider'
 
         resValue "string", "app_name", "4Chakka Provider"
-        resValue "string", "google_key", "AIzaSyCMezIq0k5R-ia1nHlLbq2B9yjv7Ksfovs"
+        //resValue "string", "google_key", "AIzaSyCMezIq0k5R-ia1nHlLbq2B9yjv7Ksfovs"
+        resValue "string", "google_key", "AIzaSyB_hhKvp2Ew1XZFi5N4vRj1_xrSh0oCjzs"
         resValue "string", "FACEBOOK_APP_ID", "962912134217064"
         resValue "string", "fb_login_protocol_scheme", "fb962912134217064"
         resValue "string", "ACCOUNT_KIT_CLIENT_TOKEN", "539f9500a16dda53d26461f5cb002188"
         resValue "string", "default_notification_channel_id", "fcm_default_channel_1"
         resValue "string", "google_signin_server_client_id", "57912751053-p7r9pk8g6vc1bki29l5vavquj7ogn1b3.apps.googleusercontent.com"
-//
-        buildConfigField "String", "BASE_URL", '"http://192.168.1.52/cab_service/"'
-        buildConfigField "String", "BASE_IMAGE_URL", '"http://192.168.1.52/cab_service/storage/app/"'
+
         //Commented by Ashish on 03-09-2022
         //Reason Shows privacy policy in terms and conditions
         //buildConfigField "String", "TERMS_CONDITIONS", '"http://192.168.1.52/cab_service/privacyPolicy"'
         //End of comment
+        buildConfigField "String", "BASE_URL", '"http://192.168.1.52/cab_service/"'
+        buildConfigField "String", "BASE_IMAGE_URL", '"http://192.168.1.52/cab_service/storage/app/"'
         //Added by Ashish on 03-09-2022
         buildConfigField "String", "TERMS_CONDITIONS", '"http://192.168.1.52/cab_service/tnc"'
         buildConfigField "String", "PRIVACY_POLICY", '"http://192.168.1.52/cab_service/privacyPolicy"';
@@ -63,7 +64,8 @@ android {
 
 //        buildConfigField "String", "BASE_URL", '"https://moreshop.co.in/cab_service/"'
 //        buildConfigField "String", "BASE_IMAGE_URL", '"https://moreshop.co.in/cab_service/storage/app/"'
-//        buildConfigField "String", "TERMS_CONDITIONS", '"https://moreshop.co.in/cab_service/privacyPolicy"'
+//        buildConfigField "String", "TERMS_CONDITIONS", '"https://moreshop.co.in/cab_service/tnc"'
+//        buildConfigField "String", "PRIVACY_POLICY", '"https://moreshop.co.in/cab_service/privacyPolicy"'
 //        buildConfigField "String", "SITE_URL", '"https://moreshop.co.in/cab_service/"'
 
         buildConfigField "String", "google_map_keys", '"AIzaSyCMezIq0k5R-ia1nHlLbq2B9yjv7Ksfovs"'

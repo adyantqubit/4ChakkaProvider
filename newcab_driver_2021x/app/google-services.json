@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "881942771352",
+    "firebase_url": "https://movinggoods-701b6-default-rtdb.firebaseio.com",
     "project_id": "movinggoods-701b6",
     "storage_bucket": "movinggoods-701b6.appspot.com"
   },
@@ -13,6 +14,83 @@
         }
       },
       "oauth_client": [
+        {
+          "client_id": "881942771352-4jjn45ekdmjtrjf0o5djrhd43i6ob33e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.movinggoods.app",
+            "certificate_hash": "cea0ecd6530c63348089770aecddbd396ded27c5"
+          }
+        },
+        {
+          "client_id": "881942771352-j6auv9jiicjdkpt7upmbv1a2fsjgt6o6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.movinggoods.app",
+            "certificate_hash": "30c5c3e7d82bbf7f59af818b96229af7acdf242d"
+          }
+        },
+        {
+          "client_id": "881942771352-lktf5745k8sk4jj7ikdohfthmefupjcr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.movinggoods.app",
+            "certificate_hash": "82bffcbd3ab2e796bf55029e1f9150844c511603"
+          }
+        },
+        {
+          "client_id": "881942771352-s9u9luf2f4qakf07nsmc7golj9gruluh.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.movinggoods.app",
+            "certificate_hash": "090d5cf391c55ed0e830e6793ebd17f42e05db64"
+          }
+        },
+        {
+          "client_id": "881942771352-evg1hnab50f8088na1n3lvnj6lvimgoq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfsnA2Qxb4vj30kAdbe08qLRYhx_qIewo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "881942771352-evg1hnab50f8088na1n3lvnj6lvimgoq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:881942771352:android:1b86133629109eefc9c2ed",
+        "android_client_info": {
+          "package_name": "com.movinggoods.driver"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "881942771352-mngldc2549tsal6ptvek4acds2kg5qa2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.movinggoods.driver",
+            "certificate_hash": "090d5cf391c55ed0e830e6793ebd17f42e05db64"
+          }
+        },
+        {
+          "client_id": "881942771352-q41ak28ohrje8lq8p6u6l44b1ff3j2sc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.movinggoods.driver",
+            "certificate_hash": "453f338c8da70295c60b450d9ec0ffa249ef82f9"
+          }
+        },
         {
           "client_id": "881942771352-evg1hnab50f8088na1n3lvnj6lvimgoq.apps.googleusercontent.com",
           "client_type": 3
@@ -43,6 +121,22 @@
       },
       "oauth_client": [
         {
+          "client_id": "881942771352-0vrhlauocsh8rqcp4b8dkjd4akkc3ifi.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.movinggoods.partner",
+            "certificate_hash": "30c5c3e7d82bbf7f59af818b96229af7acdf242d"
+          }
+        },
+        {
+          "client_id": "881942771352-ne8kq4hep1cdq292fmglksp14o4i46g7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.movinggoods.partner",
+            "certificate_hash": "090d5cf391c55ed0e830e6793ebd17f42e05db64"
+          }
+        },
+        {
           "client_id": "881942771352-evg1hnab50f8088na1n3lvnj6lvimgoq.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -71,6 +165,51 @@
         }
       },
       "oauth_client": [
+        {
+          "client_id": "881942771352-fski9kvugbca2u6e8tne2e8na7i51a03.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.movinggoods.partner.provider",
+            "certificate_hash": "30c5c3e7d82bbf7f59af818b96229af7acdf242d"
+          }
+        },
+        {
+          "client_id": "881942771352-evg1hnab50f8088na1n3lvnj6lvimgoq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfsnA2Qxb4vj30kAdbe08qLRYhx_qIewo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "881942771352-evg1hnab50f8088na1n3lvnj6lvimgoq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:881942771352:android:09a6518b0249f8ddc9c2ed",
+        "android_client_info": {
+          "package_name": "com.movinggoods.user"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "881942771352-gc8j0briub6lrg2sknu6qpmhu4dhtc8u.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.movinggoods.user",
+            "certificate_hash": "090d5cf391c55ed0e830e6793ebd17f42e05db64"
+          }
+        },
         {
           "client_id": "881942771352-evg1hnab50f8088na1n3lvnj6lvimgoq.apps.googleusercontent.com",
           "client_type": 3
