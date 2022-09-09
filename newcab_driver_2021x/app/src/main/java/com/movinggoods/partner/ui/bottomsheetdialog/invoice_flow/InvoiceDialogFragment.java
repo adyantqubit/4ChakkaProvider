@@ -230,7 +230,7 @@ public class InvoiceDialogFragment extends BaseFragment implements InvoiceDialog
                 map.put("_method", Constants.checkStatus.PATCH);
                 showLoading();
                 presenter.statusUpdate(map, datum.getId());
-                presenter.statusUpdate(map, datum.getId());
+//                presenter.statusUpdate(map, datum.getId());
             }else if(DATUM.getPaymentMode().equals("VOUCHER")){
                 Request_ datum = DATUM;
                 HashMap<String, Object> map = new HashMap<>();
