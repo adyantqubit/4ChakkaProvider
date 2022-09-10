@@ -343,7 +343,18 @@
     <!--Added by-Ashish on 10-06-2022    -->
     <string name="valid_phone_number_length">Please enter valid 10 digit phone number</string>
     <!--Completion of added code    -->
-    <string name="email_already_exist">Email already exist. Enter new email.</string>
+
+<!--    Commented by Manisha Date-10/09/2022-->
+<!--    <string name="email_already_exist">Email already exist. Enter new email.</string>-->
+<!--    End of comment-->
+
+<!--    /**-->
+<!--    * Added by Manisha Date - 10/09/2022-->
+<!--    * Reason - To show proper message for already existing Email id-->
+<!--    */-->
+    <string name="email_already_exist">Email already exists..!! Please enter new Email id.</string>
+<!--    End of added code-->
+
     <string name="mobile_number_already_exist">Phone number already exists. Enter new phone number</string>
     <string name="phone_number_already_exists">Phone number already exists. Enter new phone number</string>
     <string name="invalid_selection">Please select reason</string>

@@ -450,25 +450,35 @@ public class RegisterActivity extends BaseActivity implements RegisterIView {
             txtPassword.requestFocus();
             return false;
         }
-        else if ((txtPassword.getText().toString().length() < 8) || (txtPassword.getText().toString().length() > 12)) {
-            txtPassword.setError(getString(R.string.invalid_password_length));
-            txtPassword.requestFocus();
-          //  Toasty.error(this, getString(R.string.invalid_password_length), Toast.LENGTH_SHORT, true).show();
-            return false;
-        }
+
+        /**
+         * Commented by Manisha Date-10/09/2022
+         * Reason - To remove validation of Password text field
+         */
+//        else if ((txtPassword.getText().toString().length() < 8) || (txtPassword.getText().toString().length() > 12)) {
+//            txtPassword.setError(getString(R.string.invalid_password_length));
+//            txtPassword.requestFocus();
+//          //  Toasty.error(this, getString(R.string.invalid_password_length), Toast.LENGTH_SHORT, true).show();
+//            return false;
+//        }
         /**
          * Added by- Ashish on 18-06-2022
-         * Reason- Code that asks user to write combination of lettters,numbers, small caps,caps and special symbol
+         * Reason- Code that asks user to write combination of letters,numbers, small caps,caps and special symbol
          */
-        else if (!txtPassword.getText().toString().matches("^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=])(?=\\S+$).{8,20}$" )) {
-            txtPassword.setError(getString(R.string.invalid_password_structure));
-            txtPassword.requestFocus();
-            //  Toasty.error(this, getString(R.string.invalid_password_length), Toast.LENGTH_SHORT, true).show();
-            return false;
-        }
+//        else if (!txtPassword.getText().toString().matches("^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=])(?=\\S+$).{8,20}$" )) {
+//            txtPassword.setError(getString(R.string.invalid_password_structure));
+//            txtPassword.requestFocus();
+//            //  Toasty.error(this, getString(R.string.invalid_password_length), Toast.LENGTH_SHORT, true).show();
+//            return false;
+//        }
         /**
          * End of code addition
          */
+
+        /**
+         * End of Comment by Manisha
+         */
+
         else if (txtConfirmPassword.getText().toString().trim().isEmpty()) {
             txtConfirmPassword.setError(getString(R.string.invalid_confirm_password));
             txtConfirmPassword.requestFocus();
