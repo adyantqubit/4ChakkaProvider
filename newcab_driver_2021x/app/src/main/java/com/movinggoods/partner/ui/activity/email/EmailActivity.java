@@ -63,7 +63,16 @@ public class EmailActivity extends BaseActivity implements EmailIView {
         presenter.attachView(this);
         //((TextInputLayout)findViewById(R.id.textInputLayout)).setHint("Phone number");
         findViewById(R.id.imageView2).setOnClickListener(view -> {
-
+            /**
+             * Added by Manisha Date-12/09/2022
+             * Reason - To show proper error message on phone icon or email icon selected and text field is empty
+             */
+            if(email.getError()!=null && !email.getError().toString().isEmpty()){
+                email.setError(null);
+            }
+            /**
+             * End of added code
+             */
             ((TextInputLayout)findViewById(R.id.textInputLayout)).setHint("Email");
             ((EditText)findViewById(R.id.email)).setText("");
 
@@ -76,6 +85,16 @@ public class EmailActivity extends BaseActivity implements EmailIView {
 
         });
         findViewById(R.id.imageView).setOnClickListener(view -> {
+            /**
+             * Added by Manisha Date-12/09/2022
+             * Reason - To show proper error message on phone icon or email icon selected and text field is empty
+             */
+            if(email.getError()!=null && !email.getError().toString().isEmpty()){
+                email.setError(null);
+            }
+            /**
+             * End of added code
+             */
             ((TextInputLayout)findViewById(R.id.textInputLayout)).setHint("Phone number");
             ((EditText)findViewById(R.id.email)).setText("");
             ((ImageView)findViewById(R.id.imageView)).setBackgroundResource(R.drawable.button_round_accent);
