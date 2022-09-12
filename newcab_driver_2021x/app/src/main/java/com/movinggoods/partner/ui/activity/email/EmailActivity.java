@@ -133,12 +133,40 @@ public class EmailActivity extends BaseActivity implements EmailIView {
     }
     private void login() {
 
-        if (email.getText().toString().isEmpty()) {
-            email.setError(getString(R.string.invalid_email));
+        /**
+         * Commented by Manisha Date-11/09/2022
+         */
+//        if (email.getText().toString().isEmpty()) {
+//            email.setError(getString(R.string.invalid_email));
+//            email.requestFocus();
+//           // Toasty.error(this, getString(R.string.invalid_email), Toast.LENGTH_SHORT, true).show();
+//            return;
+//        }
+        /**
+         * End of comment
+         */
+
+        /**
+         * Added by Manisha Date-11/09/2022
+         * Reason - To show proper error message on phone icon or email icon selected and text field is empty
+         */
+        if (((TextInputLayout)findViewById(R.id.textInputLayout)).getHint().toString().equalsIgnoreCase("phone number")&& email.getText().toString().isEmpty()) {
+            email.setError("Please Enter Phone number");
             email.requestFocus();
-           // Toasty.error(this, getString(R.string.invalid_email), Toast.LENGTH_SHORT, true).show();
+            // Toasty.error(this, getString(R.string.invalid_email), Toast.LENGTH_SHORT, true).show();
             return;
         }
+        if (((TextInputLayout)findViewById(R.id.textInputLayout)).getHint().toString().equalsIgnoreCase("email")&& email.getText().toString().isEmpty()) {
+            email.setError(getString(R.string.invalid_email));
+            email.requestFocus();
+            // Toasty.error(this, getString(R.string.invalid_email), Toast.LENGTH_SHORT, true).show();
+            return;
+        }
+        /**
+         * End of added code
+         */
+
+
         if (pass.getText().toString().isEmpty()) {
             pass.setError(getString(R.string.invalid_password));
             pass.requestFocus();
