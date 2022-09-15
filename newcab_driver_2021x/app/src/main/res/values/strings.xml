@@ -8,7 +8,14 @@
     <string name="copy_rights">Yaan Cab Standard &#169; 2021</string>
 
     <string name="amt_placeholder" translatable="false">$ XX.xx</string>
-    <string name="distance_placeholder" translatable="false">XX.xx Km</string>
+<!--    Commented by Manisha date-15/09/2022-->
+<!--    <string name="distance_placeholder" translatable="false">XX.xx Km</string>-->
+
+    <!--    Added by Manisha Date-15/09/2022
+           Issue - 4ch-26
+           Reason - loading time on total distance XX.xx should not shown -->
+    <string name="distance_placeholder" translatable="false">Calculating Distance</string>
+
     <string name="time_placeholder" translatable="false">XX.xx min</string>
     <string name="text_placeholder" translatable="false">XX xx XX xx</string>
 
@@ -261,7 +268,20 @@
     <string name="please_accept_permission">Please Accept All the Permission!</string>
     <string name="call_permission">Please give the CALL PERMISSION!</string>
     <string name="drop_off_location">Dropoff Location</string>
-    <string name="log_out_title">Are you sure want to Logout?</string>
+
+<!--    Commented by Manisha Date-15/09/2022-->
+<!--    <string name="log_out_title">Are you sure want to Logout?</string>-->
+
+    <!--    Added by Manisha Date-15/09/2022
+            Issue - 4ch-18
+            Reason - logout message should be  are you sure you want to logout-->
+    <string name="log_out_title">Are you sure you want to Logout?</string>
+
+    <!--    Added by Manisha Date-15/09/2022
+           Issue - 4ch-27
+           Reason - When email field is empty, proper message should display-->
+   <string name="email_required">Please enter Email address</string>
+
     <string name="ok">OK</string>
     <string name="login_out_success">Logged in Successfully!</string>
     <string name="profile_updated">Profile Updated!</string>

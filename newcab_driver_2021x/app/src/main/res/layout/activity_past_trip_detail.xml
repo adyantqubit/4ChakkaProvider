@@ -287,7 +287,7 @@
                             android:singleLine="true"
                             android:text="@string/distance_placeholder"
                             android:textColor="@color/colorPrimaryText"
-                            android:textSize="@dimen/text_14" />
+                            android:textSize="@dimen/text_12" />
 
                     </LinearLayout>
 

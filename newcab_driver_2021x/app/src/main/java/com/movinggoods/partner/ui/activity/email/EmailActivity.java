@@ -176,7 +176,16 @@ public class EmailActivity extends BaseActivity implements EmailIView {
             return;
         }
         if (((TextInputLayout)findViewById(R.id.textInputLayout)).getHint().toString().equalsIgnoreCase("email")&& email.getText().toString().isEmpty()) {
-            email.setError(getString(R.string.invalid_email));
+            /**
+             * Commented by Manisha Date-15/09/2022
+             */
+            //email.setError(getString(R.string.invalid_email));
+
+            /**  Added by Manisha Date-15/09/2022
+            * Issue - 4ch-27
+            * Reason - When email field is empty, proper message should display
+            * * */
+            email.setError(getString(R.string.email_required));
             email.requestFocus();
             // Toasty.error(this, getString(R.string.invalid_email), Toast.LENGTH_SHORT, true).show();
             return;
