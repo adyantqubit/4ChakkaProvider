@@ -253,7 +253,8 @@ public class ProfileActivity extends BaseActivity implements ProfileIView {
         }
         if (Constants.userAvatar == null && imgFile == null) {
             Toasty.error(this," Please submit your profile picture", Toast.LENGTH_SHORT).show();
-        } else if (txtFirstName.getText().toString().isEmpty()) {
+        }
+        else if (txtFirstName.getText().toString().isEmpty()) {
             txtFirstName.setError(getString(R.string.invalid_first_name));
             txtFirstName.requestFocus();
            // Toast.makeText(this, getString(R.string.invalid_first_name), Toast.LENGTH_SHORT).show();

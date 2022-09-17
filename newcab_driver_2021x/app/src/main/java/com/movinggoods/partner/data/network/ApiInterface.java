@@ -1,6 +1,7 @@
 package com.movinggoods.partner.data.network;
 
 import com.akexorcist.googledirection.model.Direction;
+import com.google.gson.JsonObject;
 import com.movinggoods.partner.data.network.model.AccountResponse;
 import com.movinggoods.partner.data.network.model.CancelResponse;
 import com.movinggoods.partner.data.network.model.Card;
@@ -33,14 +34,19 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import dagger.multibindings.StringKey;
+import io.reactivex.Completable;
 import io.reactivex.Observable;
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
+import retrofit2.http.Body;
 import retrofit2.http.DELETE;
 import retrofit2.http.Field;
 import retrofit2.http.FieldMap;
 import retrofit2.http.FormUrlEncoded;
 import retrofit2.http.GET;
+import retrofit2.http.Header;
+import retrofit2.http.Headers;
 import retrofit2.http.Multipart;
 import retrofit2.http.POST;
 import retrofit2.http.Part;
@@ -48,7 +54,7 @@ import retrofit2.http.PartMap;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
 import retrofit2.http.QueryMap;
-
+import com.movinggoods.partner.R;
 public interface ApiInterface {
 
 
@@ -71,6 +77,8 @@ public interface ApiInterface {
     @FormUrlEncoded
     @POST("api/provider/auth/facebook")
     Observable<Token> loginFacebook(@FieldMap HashMap<String, Object> params);
+
+
 
     @GET("https://maps.googleapis.com/maps/api/geocode/json?latlng=8.403521,124.590141&sensor=true&key=AIzaSyCg1Hwub1dxL5-Nh7roJ-sMncjNT-LqC2o")
     Observable<Object> getPlaces();
@@ -125,8 +133,6 @@ public interface ApiInterface {
     @FormUrlEncoded
     @POST("api/provider/forgot/password/email")
     Observable<ForgotResponse1> forgotPassword1(@Field("email") String email);
-
-
 
     @FormUrlEncoded
     @POST("api/provider/reset/password")
@@ -301,4 +307,27 @@ public interface ApiInterface {
     @POST("api/provider/withdrawAmount")
     Observable<Object> withdrawAmount(@QueryMap Map<String, String> params);
 
+    @FormUrlEncoded
+    @POST("api/provider/checkPhoneExists")
+    Observable<JsonObject> checkPhoneExists(@Field("email") String email);
+
+    @FormUrlEncoded
+    @POST("api/provider/checkEmailExists")
+    Observable<JsonObject> checkEmailExists(@Field("email") String email);
+
+    @FormUrlEncoded
+    @POST("api/provider/oauth/token/otp/phone")
+    Observable<User> loginUsingOTPOnPhone(@FieldMap HashMap<String, Object> params);
+
+    @FormUrlEncoded
+    @POST("api/provider/oauth/token/socialsignin")
+    Observable<User> socialsignin(@FieldMap HashMap<String, Object> params);
+
+//    @Headers({"Content-Type: application/json",
+//            "x-api-version: 2022-01-01",
+//            "x-client-id: <App ID>",
+//            "x-client-secret: <Secret Key>",
+//    })
+//    @POST("api/provider/createPaymentOrder")
+//    Observable<Object> createOrder(HashMap<String, Object> obj);
 }

@@ -252,6 +252,12 @@
             android:resource="@array/preloaded_fonts" />
 
         <activity
+            android:name="com.movinggoods.partner.ui.activity.social.GoogleActivity"
+            android:label="Google Login"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+
+        <activity
             android:name="com.movinggoods.partner.ui.activity.setting.SettingsActivity"
             android:label="@string/settings"
             android:screenOrientation="portrait"

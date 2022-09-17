@@ -1,23 +1,46 @@
 package com.movinggoods.partner.ui.activity.email;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 
+import com.google.android.gms.auth.api.Auth;
+import com.google.android.gms.auth.api.signin.GoogleSignInClient;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.GoogleSignInResult;
+import com.google.android.gms.common.ConnectionResult;
+import com.google.android.gms.common.api.GoogleApiClient;
+import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+
+import com.google.firebase.FirebaseException;
+import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.PhoneAuthCredential;
+import com.google.firebase.auth.PhoneAuthOptions;
+import com.google.firebase.auth.PhoneAuthProvider;
+import com.google.firebase.iid.FirebaseInstanceId;
 
 import android.provider.Settings;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.annotation.NonNull;
 
 import com.google.android.material.textfield.TextInputLayout;
 import com.google.firebase.iid.FirebaseInstanceId;
 import com.google.firebase.iid.InstanceIdResult;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.movinggoods.partner.BuildConfig;
 import com.movinggoods.partner.R;
 import com.movinggoods.partner.base.BaseActivity;
@@ -30,15 +53,17 @@ import com.movinggoods.partner.ui.activity.main.MainActivity;
 
 import com.movinggoods.partner.ui.activity.regsiter.RegisterActivity;
 import com.movinggoods.partner.ui.activity.reset_password.ResetActivity;
+import com.movinggoods.partner.ui.activity.social.GoogleActivity;
 
 import java.util.HashMap;
+import java.util.concurrent.TimeUnit;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
 import es.dmoral.toasty.Toasty;
 
-public class EmailActivity extends BaseActivity implements EmailIView {
+public class EmailActivity extends BaseActivity implements EmailIView, GoogleApiClient.OnConnectionFailedListener  {
 
     @BindView(R.id.email)
     EditText email;
@@ -49,6 +74,24 @@ public class EmailActivity extends BaseActivity implements EmailIView {
     @BindView(R.id.pass)
     EditText pass;
     String num="";
+
+    @BindView(R.id.google_Login)
+    ImageView google_Login;
+    @BindView(R.id.resend_otp)
+    TextView resendOtp;
+    @BindView(R.id.login_options)
+    RadioGroup loginOptions;
+
+    String phoneAuthverificationId="";
+    String OTP="";
+    private FirebaseAuth mAuth;
+    private String verificationId;
+    String monile0 ,Email0 ;
+    private PhoneAuthProvider.ForceResendingToken mResendToken=null;
+
+    private GoogleSignInClient mGoogleSignInClient;
+    private GoogleApiClient googleApiClient;
+    private static final int RC_SIGN_IN = 1;
 
     EmailIPresenter presenter = new EmailPresenter();
 
@@ -62,16 +105,38 @@ public class EmailActivity extends BaseActivity implements EmailIView {
         ButterKnife.bind(this);
         presenter.attachView(this);
         //((TextInputLayout)findViewById(R.id.textInputLayout)).setHint("Phone number");
+
+        /**
+         * Added by- Ashish on 16-09-2022
+         * Issue No- 4CH-E04
+         * Reason- driver should get OTP on mobile number
+         */
+        mAuth = FirebaseAuth.getInstance();
+        /**
+         * End of code addition
+         */
+        GoogleSignInOptions gso =  new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestEmail()
+                .build();
+        googleApiClient=new GoogleApiClient.Builder(this)
+                .enableAutoManage(this,this)
+                .addApi(Auth.GOOGLE_SIGN_IN_API,gso)
+                .build();
+        presenter.attachView(this);
+
         findViewById(R.id.imageView2).setOnClickListener(view -> {
             /**
-             * Added by Manisha Date-12/09/2022
-             * Reason - To show proper error message on phone icon or email icon selected and text field is empty
+             * Added by- Ashish on 16-09-2022
+             * Issue No- 4CH-E04
+             * Reason- driver should get OTP on mobile number
              */
+            loginOptions.setVisibility(View.INVISIBLE);
             if(email.getError()!=null && !email.getError().toString().isEmpty()){
                 email.setError(null);
+                loginOptions.check(R.id.login_options_password);
             }
             /**
-             * End of added code
+             * End of code addition
              */
             ((TextInputLayout)findViewById(R.id.textInputLayout)).setHint("Email");
             ((EditText)findViewById(R.id.email)).setText("");
@@ -86,14 +151,17 @@ public class EmailActivity extends BaseActivity implements EmailIView {
         });
         findViewById(R.id.imageView).setOnClickListener(view -> {
             /**
-             * Added by Manisha Date-12/09/2022
-             * Reason - To show proper error message on phone icon or email icon selected and text field is empty
+             * Added by- Ashish on 16-09-2022
+             * Issue No- 4CH-E04
+             * Reason- driver should get OTP on mobile number
              */
+            loginOptions.setVisibility(View.VISIBLE);
             if(email.getError()!=null && !email.getError().toString().isEmpty()){
                 email.setError(null);
+                loginOptions.check(R.id.login_options_password);
             }
             /**
-             * End of added code
+             * End of code addition
              */
             ((TextInputLayout)findViewById(R.id.textInputLayout)).setHint("Phone number");
             ((EditText)findViewById(R.id.email)).setText("");
@@ -105,6 +173,55 @@ public class EmailActivity extends BaseActivity implements EmailIView {
             num=pk1;
         });
 
+        /**
+         * Added by- Ashish on 16-09-2022
+         * Issue No- 4CH-E04
+         * Reason- driver should get OTP on mobile number
+         */
+        int selectedId = loginOptions.getCheckedRadioButtonId();
+        if (selectedId == R.id.login_options_password) {
+            pass.setHint("Enter your password");
+        }else{
+            pass.setHint("Enter OTP");
+        }
+
+        loginOptions.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(RadioGroup group, int checkedId) {
+                pass.getText().clear();
+                pass.setHint(" ");
+                if(checkedId==R.id.login_options_password){
+                    resendOtp.setVisibility(View.INVISIBLE);
+                    pass.setHint("Enter your password");
+                }else{
+                    resendOtp.setVisibility(View.VISIBLE);
+                    pass.setHint("Enter OTP");
+                    if (((TextInputLayout)findViewById(R.id.textInputLayout)).getHint().toString().equalsIgnoreCase("phone number")&& email.getText().toString().isEmpty()) {
+                        email.setError("Please Enter Phone number");
+                        email.requestFocus();
+                        loginOptions.check(R.id.login_options_password);
+                        // Toasty.error(this, getString(R.string.invalid_email), Toast.LENGTH_SHORT, true).show();
+                        return;
+                    }
+                    if (((TextInputLayout)findViewById(R.id.textInputLayout)).getHint().toString().equalsIgnoreCase("phone number")&& email.getText().toString().length()!=10) {
+                        email.setError("Phone number must be 10 digit long");
+                        email.requestFocus();
+                        loginOptions.check(R.id.login_options_password);
+                        // Toasty.error(this, getString(R.string.invalid_email), Toast.LENGTH_SHORT, true).show();
+                        return;
+                    }
+                    Email0 = email.getText().toString();
+                    showLoading();
+                    if(((TextInputLayout)findViewById(R.id.textInputLayout)).getHint().toString().equalsIgnoreCase("phone number")){
+                        //check phone exists in user db or not. If exists then generate otp
+                        presenter.checkPhoneExists(Email0);
+                    }
+                }
+            }
+        });
+        /**
+         * End of code addition
+         */
 
          findViewById(R.id.toolbar).setOnClickListener(view->{
              onBackPressed();
@@ -116,12 +233,33 @@ public class EmailActivity extends BaseActivity implements EmailIView {
         }*/
     }
 
-    @OnClick({ R.id.sign_up, R.id.next,R.id.forgot_password})
+    /**
+     * Modified by- Ashish on 16-09-2022
+     * Issue No- 4CH-E02,4CH-E04
+     * Reason- driver should get OTP on mobile number and google auth implementation on driver
+     */
+    //@OnClick({ R.id.sign_up, R.id.next,R.id.forgot_password})
+    @OnClick({ R.id.sign_up, R.id.next,R.id.forgot_password,R.id.resend_otp,R.id.google_Login})
     public void onViewClicked(View view) {
         switch (view.getId()) {
+            /**
+             * Added by- Ashish on 16-09-2022
+             * Issue No- 4CH-E02
+             * Reason- google auth implementation on driver
+             */
 
+            case R.id.google_Login:
+//                showLoading();
+//                Intent intent = Auth.GoogleSignInApi.getSignInIntent(googleApiClient);
+//                startActivityForResult(intent,RC_SIGN_IN);
 
-
+                Intent intent=new Intent(EmailActivity.this, GoogleActivity.class);
+                startActivity(intent);
+                finish();
+                break;
+            /**
+             * End of code addition
+             */
             case R.id.forgot_password:
 
                 if (email.getText().toString().isEmpty()) {
@@ -137,19 +275,164 @@ public class EmailActivity extends BaseActivity implements EmailIView {
             case R.id.sign_up:
                 startActivity(new Intent(this, RegisterActivity.class));
                 break;
+            /**
+             * Added by- Ashish on 16-09-2022
+             * Issue No- 4CH-E04
+             * Reason- driver should get OTP on mobile number
+             */
+            case R.id.resend_otp:
+                if (((TextInputLayout)findViewById(R.id.textInputLayout)).getHint().toString().equalsIgnoreCase("phone number")&& email.getText().toString().isEmpty()) {
+                    email.setError("Please Enter Phone number");
+                    email.requestFocus();
+                    loginOptions.check(R.id.login_options_password);
+                    // Toasty.error(this, getString(R.string.invalid_email), Toast.LENGTH_SHORT, true).show();
+                    return;
+                }
+                if (((TextInputLayout)findViewById(R.id.textInputLayout)).getHint().toString().equalsIgnoreCase("phone number")&& email.getText().toString().length()!=10) {
+                    email.setError("Phone number must be 10 digit long");
+                    email.requestFocus();
+                    loginOptions.check(R.id.login_options_password);
+                    // Toasty.error(this, getString(R.string.invalid_email), Toast.LENGTH_SHORT, true).show();
+                    return;
+                }
+                Email0 = email.getText().toString();
+
+
+                if(((TextInputLayout)findViewById(R.id.textInputLayout)).getHint().toString().equalsIgnoreCase("phone number")){
+                    showLoading();
+                    //check phone exists in user db or not. If exists then generate otp
+                    presenter.checkPhoneExists(Email0);
+                }
+                break;
+            /**
+             * End of code addition
+             */
             case R.id.next:
-//                if (email.getText().toString().isEmpty()) {
-//                    Toasty.error(this, getString(R.string.invalid_email), Toast.LENGTH_SHORT, true).show();
-//                    return;
-//                }
-//                Intent i = new Intent(this, PasswordActivity.class);
-//                i.putExtra(Constants.SharedPref.EMAIL, email.getText().toString());
-//                SharedHelper.putKey(this, Constants.SharedPref.TXT_EMAIL, email.getText().toString());
-//                startActivity(i);
-                login();
-               // break;
+                if (email.getText().toString().isEmpty()) {
+                    email.setError(getString(R.string.invalid_email));
+                    email.requestFocus();
+                    return;
+                }
+                /**
+                 * Modified by- Ashish on 16-09-2022
+                 * Issue No- 4CH-E04
+                 * Reason- driver should get OTP on mobile number
+                 */
+                int selectedId = loginOptions.getCheckedRadioButtonId();
+                if (selectedId == R.id.login_options_password) {
+                    login();
+                }else{
+                    loginUsingOTP();
+                }
+                /**
+                 * End of code addition
+                 */
+                break;
         }
     }
+
+    /**
+     * Added by- Ashish on 16-09-2022
+     * Issue No- 4CH-E04
+     * Reason- driver should get OTP on mobile number
+     */
+    private void sendVerificationCode(String number) {
+        PhoneAuthOptions options =
+                PhoneAuthOptions.newBuilder(mAuth)
+                        .setPhoneNumber(number)            // Phone number to verify
+                        .setTimeout(120L, TimeUnit.SECONDS) // Timeout and unit
+                        .setActivity(this)                 // Activity (for callback binding)
+                        .setCallbacks(mCallBack)           // OnVerificationStateChangedCallbacks
+                        .build();
+        PhoneAuthProvider.verifyPhoneNumber(options);
+    }
+    private void resendVerificationCode(String number, PhoneAuthProvider.ForceResendingToken token) {
+        PhoneAuthOptions options =
+                PhoneAuthOptions.newBuilder(mAuth)
+                        .setPhoneNumber(number)       // Phone number to verify
+                        .setTimeout(120L, TimeUnit.SECONDS) // Timeout and unit
+                        .setActivity(this)                 // Activity (for callback binding)
+                        .setCallbacks(mCallBack)          // OnVerificationStateChangedCallbacks
+                        .setForceResendingToken(token)     // ForceResendingToken from callbacks
+                        .build();
+        PhoneAuthProvider.verifyPhoneNumber(options);
+    }
+
+    private PhoneAuthProvider.OnVerificationStateChangedCallbacks
+            mCallBack = new PhoneAuthProvider.OnVerificationStateChangedCallbacks() {
+        @Override
+        public void onVerificationCompleted(@NonNull PhoneAuthCredential phoneAuthCredential) {
+            hideLoading();
+            pass.setText(phoneAuthCredential.getSmsCode());
+
+            signInWithCredential(phoneAuthCredential);
+        }
+
+        @Override
+        public void onVerificationFailed(@NonNull FirebaseException e) {
+            hideLoading();
+            Toasty.error(getApplicationContext(), "Phone number is not valid!", Toast.LENGTH_LONG).show();
+        }
+
+        @Override
+        public void onCodeSent(String s, PhoneAuthProvider.ForceResendingToken forceResendingToken) {
+            hideLoading();
+
+            Toasty.success(getApplicationContext(), "OTP sent to entered number", Toast.LENGTH_LONG).show();
+            pass.requestFocus();
+            phoneAuthverificationId = s;
+            mResendToken=forceResendingToken;
+            //verifyCode(phoneAuthverificationId,pass.getText().toString().toString());
+        }
+
+    };
+
+    private void signInWithCredential(PhoneAuthCredential credential) {
+        mAuth.signInWithCredential(credential)
+                .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                    @Override
+                    public void onComplete(@NonNull Task<AuthResult> task) {
+                        if (task.isSuccessful()) {
+                            hideLoading();
+                            otpLoginUsingPhone();
+                        } else {
+                            hideLoading();
+                            Toasty.error(getApplicationContext(), "You entered wrong OTP!", Toast.LENGTH_LONG).show();
+                        }
+                    }
+                });
+    }
+    /**
+     * End of code addition
+     */
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if(requestCode==RC_SIGN_IN){
+            GoogleSignInResult result = Auth.GoogleSignInApi.getSignInResultFromIntent(data);
+            handleSignInResult(result);
+        }else{
+            hideLoading();
+        }
+    }
+    private void handleSignInResult(GoogleSignInResult result){
+        if(result.isSuccess()){
+            hideLoading();
+            gotoProfile();
+        }else{
+            try{
+                hideLoading();
+            }catch (Exception e){
+
+            }
+            Toast.makeText(getApplicationContext(),"Sign in cancel",Toast.LENGTH_LONG).show();
+        }
+    }
+    private void gotoProfile(){
+        Intent intent=new Intent(EmailActivity.this, GoogleActivity.class);
+        startActivity(intent);
+    }
+
     private void login() {
 
         /**
@@ -172,7 +455,12 @@ public class EmailActivity extends BaseActivity implements EmailIView {
         if (((TextInputLayout)findViewById(R.id.textInputLayout)).getHint().toString().equalsIgnoreCase("phone number")&& email.getText().toString().isEmpty()) {
             email.setError("Please Enter Phone number");
             email.requestFocus();
-            // Toasty.error(this, getString(R.string.invalid_email), Toast.LENGTH_SHORT, true).show();
+            return;
+        }
+        if (((TextInputLayout)findViewById(R.id.textInputLayout)).getHint().toString().equalsIgnoreCase("phone number")&& email.getText().toString().length()!=10) {
+            email.setError("Phone number must be 10 digit long");
+            email.requestFocus();
+            loginOptions.check(R.id.login_options_password);
             return;
         }
         if (((TextInputLayout)findViewById(R.id.textInputLayout)).getHint().toString().equalsIgnoreCase("email")&& email.getText().toString().isEmpty()) {
@@ -229,6 +517,99 @@ public class EmailActivity extends BaseActivity implements EmailIView {
         showLoading();
     }
 
+    /**
+     * Added by- Ashish on 16-09-2022
+     * Issue No- 4CH-E04
+     * Reason- driver should get OTP on mobile number
+     */
+    private void loginUsingOTP() {
+        try {
+            if (email.getText().toString().isEmpty()) {
+                if(((TextInputLayout)findViewById(R.id.textInputLayout)).getHint().toString().equalsIgnoreCase("phone number")){
+                    email.setError(getString(R.string.invalid_phone));
+                }else{
+                    email.setError(getString(R.string.invalid_email));
+                }
+                email.requestFocus();
+                return;
+            }
+            if (pass.getText().toString().isEmpty()) {
+                pass.setError("Please Enter OTP");
+                pass.requestFocus();
+                return;
+            }
+            if (pass.getText().toString().length() !=6) {
+                pass.setError("OTP must be six digits long");
+                pass.requestFocus();
+                return ;
+            }
+            if(((TextInputLayout)findViewById(R.id.textInputLayout)).getHint().toString().equalsIgnoreCase("phone number")){
+                showLoading();
+                verifyOTPOnPhone();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private void verifyOTPOnPhone() {
+        verifyCode(phoneAuthverificationId,pass.getText().toString().trim());
+    }
+
+    private void verifyCode(String code,String otp) {
+        PhoneAuthCredential credential = PhoneAuthProvider.getCredential(code, otp);
+        signInWithCredential(credential);
+    }
+
+    private void otpLoginUsingPhone(){
+
+        deviceToken = SharedHelper.getKeyFCM(this, Constants.SharedPref.DEVICE_TOKEN);
+        deviceId = SharedHelper.getKeyFCM(this, Constants.SharedPref.DEVICE_ID);
+
+        if (TextUtils.isEmpty(deviceToken))
+            FirebaseInstanceId.getInstance().getInstanceId().addOnSuccessListener(this, new OnSuccessListener<InstanceIdResult>() {
+                @Override
+                public void onSuccess(InstanceIdResult instanceIdResult) {
+                    deviceToken = instanceIdResult.getToken();
+                    SharedHelper.putKeyFCM(EmailActivity.this, Constants.SharedPref.DEVICE_TOKEN, deviceToken);
+                }
+            });
+
+        if (TextUtils.isEmpty(deviceId)) {
+            deviceId = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
+            SharedHelper.putKeyFCM(this, Constants.SharedPref.DEVICE_ID, deviceId);
+        }
+
+        HashMap<String, Object> map = new HashMap<>();
+        map.put("username", email.getText().toString());
+        map.put("device_id", deviceId);
+        map.put("device_type", BuildConfig.DEVICE_TYPE);
+        map.put("device_token", deviceToken);
+
+        showLoading();
+        presenter.loginUsingOTPOnPhone(map);
+    }
+
+    @Override
+    public void onPhoneSuccess(JsonObject msg) {
+        hideLoading();
+        if(msg.has("exists")){
+            JsonElement json = msg.get("exists");
+            String exists = json.getAsString();
+            if(exists.equalsIgnoreCase("yes")) {
+                showLoading();
+                if(mResendToken!=null)
+                    resendVerificationCode("+91" + Email0,mResendToken);
+                else
+                    sendVerificationCode("+91" + Email0);
+            }
+            else{
+                Toasty.info(getApplicationContext(),"Your phone number is not registered. Please register first!").show();
+                loginOptions.check(R.id.login_options_password);
+            }
+        }
+    }
+
     @Override
     public void onSuccess(User user)
     {
@@ -247,7 +628,9 @@ public class EmailActivity extends BaseActivity implements EmailIView {
        }
 
     }
-
+    /**
+     * End of code addition
+     */
     @Override
     public void onSuccess(ForgotResponse forgotResponse) {
         hideLoading();
@@ -265,13 +648,10 @@ public class EmailActivity extends BaseActivity implements EmailIView {
 
         hideLoading();
         Toasty.success(this, object1.getMessage(), Toast.LENGTH_SHORT, true).show();
-
-
         SharedHelper.putKey(this, Constants.SharedPref.TXT_EMAIL, email.getText().toString());
         SharedHelper.putKey(this, Constants.SharedPref.OTP, String.valueOf(object1.getProvider().getOtp()));
         SharedHelper.putKey(this, Constants.SharedPref.ID, String.valueOf(object1.getProvider().getId()));
         startActivity(new Intent(this, ResetActivity.class));
-
 
     }
 
@@ -289,6 +669,11 @@ public class EmailActivity extends BaseActivity implements EmailIView {
         /**
          * End of comment.
          */
+
+    }
+
+    @Override
+    public void onConnectionFailed(@NonNull ConnectionResult connectionResult) {
 
     }
 }

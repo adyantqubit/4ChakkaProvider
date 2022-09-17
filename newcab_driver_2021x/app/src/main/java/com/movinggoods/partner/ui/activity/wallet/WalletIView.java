@@ -15,4 +15,6 @@ public interface WalletIView extends MvpView {
 
     void onSuccess(TripResponse tripResponse);
 
+//    void onSuccess(Object orderResponse);
+
 }

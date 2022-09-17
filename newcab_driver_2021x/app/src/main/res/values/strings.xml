@@ -39,6 +39,7 @@
     <string name="i_forgot_my_password">I forgot my password</string>
     <string name="i_need_to_create_an_account">I need to create an account</string>
     <string name="invalid_email" translatable="false">Please enter valid Email Address</string>
+    <string name="invalid_phone" translatable="false">Please enter valid Mobile Number.</string>
     <string name="invalid_password" translatable="false">Please enter password</string>
     <string name="name_exampple_com">name@example.com</string>
 
@@ -474,6 +475,11 @@
     <string name="planupgrademsg">Plan will auto-upgrade if ride continues, you can now ask you driver for drop point or continue the ride</string>
     <string name="daily_ride">Daily Ride</string>
     <string name="add_balance">Add Balance</string>
+
+<!--    <String name="x-api-version">2022-01-01</String>-->
+<!--    <String name="x-client-id">22564452693e53c3911d8d3cda446522</String>-->
+<!--    <String name="x-client-secret">56bacb9585ab4b12c8d61d57d270d36b7637ba60</String>-->
+
 
 </resources>
 

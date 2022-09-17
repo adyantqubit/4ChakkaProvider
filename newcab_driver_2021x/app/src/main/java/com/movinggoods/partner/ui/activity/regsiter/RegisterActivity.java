@@ -519,6 +519,15 @@ public class RegisterActivity extends BaseActivity implements RegisterIView {
         }
         else if (!chkTerms.isChecked()) {
             chkTerms.setError(getString(R.string.please_accept_terms_conditions));
+            /**
+             * Added by- Ashish on 17-09-2022
+             * Issue No- 4CH-44
+             * Reason-  showing error message if driver does not click on t&c
+             */
+           Toasty.error(getApplicationContext(),getString(R.string.please_accept_terms_conditions),Toast.LENGTH_LONG).show();
+            /**
+             * End of code addition
+             */
             chkTerms.requestFocus();
           //  Toasty.error(this, getString(R.string.please_accept_terms_conditions), Toast.LENGTH_SHORT, true).show();
             return false;

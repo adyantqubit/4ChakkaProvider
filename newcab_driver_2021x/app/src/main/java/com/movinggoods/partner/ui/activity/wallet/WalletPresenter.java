@@ -49,4 +49,14 @@ public class WalletPresenter<V extends WalletIView> extends BasePresenter<V> imp
                 .subscribe(getMvpView()::onSuccess, getMvpView()::onError));
     }
 
+//    @Override
+//    public void createOrder(HashMap<String, Object> obj) {
+//        getCompositeDisposable().add(APIClient
+//                .getAPIClient()
+//                .createOrder(obj)
+//                .observeOn(AndroidSchedulers.mainThread())
+//                .subscribeOn(Schedulers.io())
+//                .subscribe(getMvpView()::onSuccess, getMvpView()::onError));
+//    }
+
 }

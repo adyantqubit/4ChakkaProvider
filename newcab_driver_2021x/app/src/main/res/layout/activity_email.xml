@@ -28,19 +28,18 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
 
-            app:layout_constraintBottom_toTopOf="@+id/linearLayout4"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_chainStyle="spread_inside"
             tools:layout_editor_absoluteX="0dp"
 
             >
-		
+
             <TextView
                 android:id="@+id/textView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
-                android:layout_marginTop="80dp"
+                android:layout_marginTop="30dp"
                 android:fontFamily="@font/clanpro_narrnews"
                 android:text="Login Via"
                 android:textColor="@color/colorPrimaryText"
@@ -77,7 +76,7 @@
                 android:id="@+id/textInputLayout"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="14dp"
 
                 android:layout_marginEnd="16dp"
                 android:textColor="@color/colorPrimaryText"
@@ -97,23 +96,103 @@
 
             </com.google.android.material.textfield.TextInputLayout>
 
+<!--            /**-->
+<!--            * Added by- Ashish on 16-09-2022-->
+<!--            * Issue No- 4CH-E04-->
+<!--            * Reason-  driver should get OTP on mobile number-->
+<!--            */-->
+            <LinearLayout
+                android:id="@+id/ll_login_option"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:orientation="horizontal"
+                app:layout_constraintTop_toBottomOf="@+id/textInputLayout">
+
+                <RadioGroup
+                    android:id="@+id/login_options"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="horizontal"
+                    android:visibility="invisible"
+                    android:weightSum="2">
+
+                    <RadioButton
+                        android:id="@+id/login_options_otp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="login using OTP"
+                        android:textSize="14dp"
+                        android:layout_weight="1"/>
+                    <RadioButton
+                        android:id="@+id/login_options_password"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="login using password"
+                        android:textSize="14dp"
+                        android:layout_weight="1"/>
+
+                </RadioGroup>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ll_resend_otp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="16dp"
+                android:layout_marginRight="16dp"
+                android:gravity="center_horizontal"
+                android:orientation="horizontal"
+                android:weightSum="2"
+                app:layout_constraintTop_toBottomOf="@+id/ll_login_option">
+
+                <TextView
+                    android:id="@+id/resend_otp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="start"
+                    android:text="Resend OTP"
+                    android:textColor="@color/blue"
+                    android:textSize="14dp"
+                    android:textStyle="bold"
+                    android:visibility="invisible" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Resend OTP"
+                    android:textColor="@color/blue"
+                    android:textSize="14dp"
+                    android:textStyle="bold"
+                    android:visibility="invisible" />
+
+
+            </LinearLayout>
+<!--            /**-->
+<!--            * End of code addition-->
+<!--            */-->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/textInputLayoutpass"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+
                 android:layout_marginEnd="16dp"
                 android:textColor="@color/colorPrimaryText"
                 app:hintTextAppearance="@style/TextLabel"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="@+id/textView"
-                app:layout_constraintTop_toBottomOf="@+id/textInputLayout">
+                app:layout_constraintTop_toBottomOf="@+id/ll_resend_otp">
 
                 <EditText
                     android:id="@+id/pass"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/enter_your_password"
                     android:inputType="textPassword"
                     android:textColor="@color/colorPrimaryText"
                     android:textSize="@dimen/_12ssp"
@@ -122,19 +201,87 @@
             </com.google.android.material.textfield.TextInputLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
 
-        <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/next"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="end|bottom"
-            android:layout_margin="16dp"
-            app:layout_constraintBottom_toBottomOf="@+id/linearLayout4"
+<!--        /**-->
+<!--        * Added by- Ashish on 16-09-2022-->
+<!--        * Issue No- 4CH-E04-->
+<!--        * Reason-  driver should get OTP on mobile number-->
+<!--        */-->
+        <LinearLayout
+            android:id="@+id/linearLayout3"
+            android:layout_width="406dp"
+            android:layout_height="200dp"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:orientation="vertical"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/linearLayout4"
-            app:layout_constraintTop_toTopOf="@+id/linearLayout4"
-            app:srcCompat="@drawable/ic_right"
-            android:backgroundTint="#1cba46"
-            android:textColor="#FFF"/>
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/constraintLayout">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="OR"
+                android:textColor="@color/colorPrimaryDark"
+                android:textSize="@dimen/_15sdp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:text="login Using Social NetWorks"
+                android:textColor="#292828"
+                android:textSize="12dp" />
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_8sdp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+
+                <com.facebook.login.widget.LoginButton
+                    android:id="@+id/login_button"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/facebook"
+                    android:textColor="@color/white"
+                    android:visibility="gone"
+
+                    />
+
+                <Button
+                    android:id="@+id/facebook_Login"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:background="@drawable/facebook"
+                    android:src="@drawable/facebook"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/google_Login"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:layout_gravity="center_horizontal"
+                    android:foregroundGravity="center_horizontal"
+                    android:src="@drawable/ic_google" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+<!--        /**-->
+<!--        * End of code addition-->
+<!--        */-->
+        <androidx.coordinatorlayout.widget.CoordinatorLayout
+            android:id="@+id/coordinatorLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/linearLayout3">
+
 
         <LinearLayout
             android:id="@+id/linearLayout4"
@@ -144,8 +291,6 @@
             android:layout_margin="16dp"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/constraintLayout"
-            app:layout_constraintVertical_bias="0.955"
             tools:layout_editor_absoluteX="16dp">
 
             <TextView
@@ -165,7 +310,18 @@
                 android:textColor="@color/colorPrimary" />
 
         </LinearLayout>
-
+        </androidx.coordinatorlayout.widget.CoordinatorLayout>
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/next"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|bottom"
+            android:layout_margin="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/constraintLayout"
+            app:srcCompat="@drawable/ic_right"
+            android:backgroundTint="#1cba46"
+            android:textStyle="bold"/>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

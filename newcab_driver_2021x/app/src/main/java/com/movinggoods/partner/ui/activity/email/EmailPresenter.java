@@ -50,4 +50,31 @@ public class EmailPresenter<V extends EmailIView> extends BasePresenter<V> imple
                         throwable -> getMvpView().onError(throwable)));
     }
 
+    /**
+     * Added by- Ashish on 16-09-2022
+     * Issue No- 4CH-E04
+     * Reason- driver should get OTP on mobile number
+     */
+    @Override
+    public void checkPhoneExists(String email) {
+        getCompositeDisposable().add(APIClient.getAPIClient().checkPhoneExists(email)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(JsonObject-> getMvpView().onPhoneSuccess(JsonObject),
+                        throwable -> getMvpView().onError(throwable)));
+    }
+
+    @Override
+    public void loginUsingOTPOnPhone(HashMap<String, Object> obj) {
+        getCompositeDisposable().add(APIClient
+                .getAPIClient()
+                .loginUsingOTPOnPhone(obj)
+                .subscribeOn(Schedulers.computation())
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribe(getMvpView()::onSuccess, getMvpView()::onError));
+    }
+    /**
+     * End of code addition
+     */
+
 }

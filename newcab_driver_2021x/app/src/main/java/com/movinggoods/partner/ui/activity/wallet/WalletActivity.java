@@ -49,6 +49,7 @@ import com.movinggoods.partner.ui.adapter.WalletAdapter;
 import org.json.JSONObject;
 
 import java.util.HashMap;
+import java.util.Map;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -81,8 +82,8 @@ public class WalletActivity extends BaseActivity implements WalletIView {
     private double walletAmt;
 
     public static Request_ DATUM = null;
-
-
+    String orderID = "";
+    String token = "";
 
     private BroadcastReceiver myReceiver = new BroadcastReceiver() {
         @Override
@@ -108,7 +109,6 @@ public class WalletActivity extends BaseActivity implements WalletIView {
         etRequestAmt.setKeyListener(new DigitsInputFilter());
         mPresenter.attachView(this);
         registerReceiver(myReceiver, new IntentFilter(MyFireBaseMessagingService.INTENT_FILTER));
-
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setTitle(getString(R.string.wallet));
@@ -119,8 +119,6 @@ public class WalletActivity extends BaseActivity implements WalletIView {
         rvWalletData.setLayoutManager(new LinearLayoutManager(activity(), LinearLayoutManager.VERTICAL, false));
         rvWalletData.setItemAnimator(new DefaultItemAnimator());
         rvWalletData.setHasFixedSize(true);
-
-
 
     }
 
@@ -137,6 +135,8 @@ public class WalletActivity extends BaseActivity implements WalletIView {
         //Toast.makeText(getApplicationContext(),"your"+DATUM.getStatus(),Toast.LENGTH_SHORT).show();
 
     }
+
+
 
 
     @Override
@@ -175,7 +175,7 @@ public class WalletActivity extends BaseActivity implements WalletIView {
                 if (etRequestAmt.getText().toString().trim().isEmpty()) {
                     Toast.makeText(activity(), getString(R.string.invalid_amount), Toast.LENGTH_SHORT).show();
                     return;
-                } else if (Float.parseFloat(etRequestAmt.getText().toString().trim()) == 0) {
+                } else if (Float.parseFloat(etRequestAmt.getText().toString().trim()) <= 0) {
                     Toast.makeText(getApplicationContext(),
                             getResources().getString(R.string.valid_amount), Toast.LENGTH_SHORT)
                             .show();
@@ -183,6 +183,7 @@ public class WalletActivity extends BaseActivity implements WalletIView {
                 } else {
                     if(SharedHelper.getIntKey(this, "online") != 0){
                         startPaymentRaz();
+                        //startPaymentCashfree();
                     }else {
                         Intent intent = new Intent(activity(), PaymentActivity.class);
                         intent.putExtra("hideCash", true);
@@ -196,6 +197,8 @@ public class WalletActivity extends BaseActivity implements WalletIView {
                 break;
         }
     }
+
+
 
     public void onPaymentSuccess(String razorpayPaymentID) {
         try {
@@ -259,6 +262,11 @@ public class WalletActivity extends BaseActivity implements WalletIView {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         ButterKnife.bind(this);
+//        try {
+//            CFPaymentGatewayService.getInstance().setCheckoutCallback(this);
+//        } catch (Exception e) {
+//            e.printStackTrace();
+//        }
     }
 
     @Override
@@ -276,6 +284,8 @@ public class WalletActivity extends BaseActivity implements WalletIView {
                 mPresenter.addMoney(map);
             }
     }
+
+
 
     public class DigitsInputFilter extends DigitsKeyListener {
 
@@ -340,7 +350,6 @@ public class WalletActivity extends BaseActivity implements WalletIView {
                 email=Constants.userEmail;
                 phone=Constants.userPhone;
 
-
             options.put("name", name);
             options.put("description", "Wallet ReCharges");
             //You can omit the image option to fetch the image from dashboard
@@ -361,4 +370,74 @@ public class WalletActivity extends BaseActivity implements WalletIView {
             e.printStackTrace();
         }
     }
+
+//    private void startPaymentCashfree() {
+//        HashMap<String, Object> order = new HashMap<>();
+//        orderID=""+System.currentTimeMillis();
+//        order.put("order_id",orderID);
+//        order.put("order_amount",Float.parseFloat(etRequestAmt.getText().toString()));
+//        order.put("order_currency","INR");
+//
+//        HashMap<String, Object> customer = new HashMap<>();
+//        customer.put("customer_id",Constants.userName+"_"+Constants.userEmail);
+//        customer.put("customer_name",Constants.userName);
+//        customer.put("customer_email",Constants.userEmail);
+//        customer.put("customer_phone",Constants.userPhone);
+//
+//        order.put("customer_details",customer);
+//
+//        mPresenter.createOrder(order);
+//    }
+//    @Override
+//    public void onSuccess(Object orderResponse) {
+//        try {
+//            doDropCheckoutPayment();
+//        } catch (CFException e) {
+//            e.printStackTrace();
+//        }
+//    }
+
+//    public void doDropCheckoutPayment() throws com.cashfree.pg.core.api.exception.CFException {
+//        try {
+//            CFSession cfSession = new CFSession.CFSessionBuilder()
+//                    .setEnvironment(cfEnvironment)
+//                    .setOrderToken(token)
+//                    .setOrderId(orderID)
+//                    .build();
+//            CFPaymentComponent cfPaymentComponent = new CFPaymentComponent.CFPaymentComponentBuilder()
+//                    // Shows only Card and UPI modes
+//                    .add(CFPaymentComponent.CFPaymentModes.CARD)
+//                    .add(CFPaymentComponent.CFPaymentModes.UPI)
+//                    .build();
+//            // Replace with your application's theme colors
+//            CFTheme cfTheme = new CFTheme.CFThemeBuilder()
+//                    .setNavigationBarBackgroundColor("#fc2678")
+//                    .setNavigationBarTextColor("#ffffff")
+//                    .setButtonBackgroundColor("#fc2678")
+//                    .setButtonTextColor("#ffffff")
+//                    .setPrimaryTextColor("#000000")
+//                    .setSecondaryTextColor("#000000")
+//                    .build();
+//            CFDropCheckoutPayment cfDropCheckoutPayment = new CFDropCheckoutPayment.CFDropCheckoutPaymentBuilder()
+//                    .setSession(cfSession)
+//                    .setCFUIPaymentModes(cfPaymentComponent)
+//                    .setCFNativeCheckoutUITheme(cfTheme)
+//                    .build();
+//            CFPaymentGatewayService gatewayService = CFPaymentGatewayService.getInstance();
+//            gatewayService.doPayment(WalletActivity.this, cfDropCheckoutPayment);
+//        } catch (Exception exception) {
+//            exception.printStackTrace();
+//        }
+//    }
+
+//    @Override
+//    public void onPaymentVerify(String s) {
+//        Toast.makeText(this, "Success \n"+s, Toast.LENGTH_SHORT).show();
+//    }
+//
+//    @Override
+//    public void onPaymentFailure(CFErrorResponse cfErrorResponse, String s) {
+//        Toast.makeText(this, "error \n"+cfErrorResponse+"\n"+s, Toast.LENGTH_SHORT).show();
+//    }
+
 }
