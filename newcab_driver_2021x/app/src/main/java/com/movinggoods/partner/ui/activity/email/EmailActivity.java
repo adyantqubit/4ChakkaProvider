@@ -234,7 +234,7 @@ public class EmailActivity extends BaseActivity implements EmailIView {
     {
        if(user.getBlock()==1){
            hideLoading();
-           Toasty.error(activity(),"Your account is blocked,please contact to adminstrations",Toast.LENGTH_SHORT).show();
+           Toasty.error(activity(),"Your account is blocked,please contact to administrations",Toast.LENGTH_SHORT).show();
        }else{
            hideLoading();
            SharedHelper.putKey(this, Constants.SharedPref.ACCESS_TOKEN, user.getAccessToken());

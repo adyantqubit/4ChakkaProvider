@@ -244,7 +244,12 @@
     <string name="invalid_confirm_password">Please enter confirm password</string>
     <string name="password_should_be_same">Confirm Password should be same as New Password</string>
     <string name="invalid_password_structure">Password must be a combination of alphanumeric, capital, small letters with some special symbol(@#$%^+=).</string>
-    <string name="invalid_password_length">Password must be 8 to 12 characters long</string>
+    <!--Commented by Manisha Date-15/09/2022-->
+    <!--    <string name="invalid_password_length">Password must be 8 to 12 characters long</string>-->
+
+    <!--Commented by Manisha Date-15/09/2022; Reason - To set Password length validation message as min-5 max-15-->
+    <string name="invalid_password_length">Password must be 5 to 15 characters long</string>
+
     <string name="invalid_old_password">Please enter password</string>
     <string name="invalid_new_password">Please enter new password</string>
     <string name="reason_for_cancelling">Reason for cancelling</string>

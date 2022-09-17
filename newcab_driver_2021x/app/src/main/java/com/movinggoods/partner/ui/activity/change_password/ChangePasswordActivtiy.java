@@ -74,9 +74,27 @@ public class ChangePasswordActivtiy extends BaseActivity
             Toasty.error(this, getString(R.string.curr_pwd_val), Toast.LENGTH_SHORT, true).show();
         } else if (txtNewPassword.getText().toString().isEmpty()) {
             Toasty.error(this, getString(R.string.invalid_new_password), Toast.LENGTH_SHORT, true).show();
-        }else if((txtNewPassword.getText().toString().trim().length() < 8) || (txtNewPassword.getText().toString().trim().length() > 12)){
+        }
+        /**
+         * Commented by Manisha Date-15/09/2022
+         */
+//        else if((txtNewPassword.getText().toString().trim().length() < 8) || (txtNewPassword.getText().toString().trim().length() > 12)){
+//            Toast.makeText(this, getString(R.string.invalid_password_length), Toast.LENGTH_SHORT).show();
+//        }
+        /**
+         * End of Comment
+         */
+        /**
+         * Added by Manisha Date-15/09/2022
+         * Reason - To set password length validation as min-5 and max-15
+         */
+        else if((txtNewPassword.getText().toString().trim().length() < 5) || (txtNewPassword.getText().toString().trim().length() > 15)){
             Toast.makeText(this, getString(R.string.invalid_password_length), Toast.LENGTH_SHORT).show();
-        } else if (txtConfirmPassword.getText().toString().isEmpty()) {
+        }
+        /**
+         * End of added code
+         */
+        else if (txtConfirmPassword.getText().toString().isEmpty()) {
             Toasty.error(this, getString(R.string.confirm_pwd_val), Toast.LENGTH_SHORT, true).show();
         } else if (!txtNewPassword.getText().toString().equals(txtConfirmPassword.getText().toString())) {
             Toasty.error(this, getString(R.string.password_should_be_same), Toast.LENGTH_SHORT, true).show();

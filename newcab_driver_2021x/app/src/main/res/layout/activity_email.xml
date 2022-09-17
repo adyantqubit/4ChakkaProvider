@@ -116,7 +116,8 @@
                     android:hint="@string/enter_your_password"
                     android:inputType="textPassword"
                     android:textColor="@color/colorPrimaryText"
-                    android:textSize="@dimen/_12ssp" />
+                    android:textSize="@dimen/_12ssp"
+                    android:maxLength="15"/>
 
             </com.google.android.material.textfield.TextInputLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>

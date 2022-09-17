@@ -461,6 +461,20 @@ public class RegisterActivity extends BaseActivity implements RegisterIView {
 //          //  Toasty.error(this, getString(R.string.invalid_password_length), Toast.LENGTH_SHORT, true).show();
 //            return false;
 //        }
+
+        /**
+         * Added by Manisha Date-15/09/2022
+         * Reason - To set Password length validation as min-5 max-15
+         */
+        else if ((txtPassword.getText().toString().length() < 5) || (txtPassword.getText().toString().length() > 15)) {
+            txtPassword.setError(getString(R.string.invalid_password_length));
+            txtPassword.requestFocus();
+          //  Toasty.error(this, getString(R.string.invalid_password_length), Toast.LENGTH_SHORT, true).show();
+            return false;
+        }
+        /**
+         * End of added code
+         */
         /**
          * Added by- Ashish on 18-06-2022
          * Reason- Code that asks user to write combination of letters,numbers, small caps,caps and special symbol
