@@ -18,7 +18,6 @@ public interface EmailIView extends MvpView {
      * Reason- driver should get OTP on mobile number
      */
     void onPhoneSuccess(JsonObject msg);
-    void onSuccess(User object);
     /**
      * End of code addition
      */

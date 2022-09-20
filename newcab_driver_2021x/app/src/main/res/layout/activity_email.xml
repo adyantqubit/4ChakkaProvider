@@ -54,7 +54,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"
-                android:background="@drawable/button_round_accent"
+
                 android:padding="@dimen/_4sdp"
                 app:layout_constraintBottom_toBottomOf="@+id/textView"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -66,6 +66,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"
+                android:background="@drawable/button_round_accent"
                 android:layout_weight="1"
                 android:padding="@dimen/_4sdp"
                 app:layout_constraintEnd_toStartOf="@+id/imageView2"
@@ -89,7 +90,7 @@
                     android:id="@+id/email"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/email"
+                    android:hint="@string/phone_number"
                     android:inputType="textEmailAddress"
                     android:textColor="@color/colorPrimaryText"
                     android:textSize="@dimen/_12ssp" />
@@ -116,7 +117,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="center_horizontal"
                     android:orientation="horizontal"
-                    android:visibility="invisible"
+                    android:visibility="visible"
                     android:weightSum="2">
 
                     <RadioButton
@@ -125,12 +126,13 @@
                         android:layout_height="wrap_content"
                         android:text="login using OTP"
                         android:textSize="14dp"
+                        android:checked="true"
                         android:layout_weight="1"/>
                     <RadioButton
                         android:id="@+id/login_options_password"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:checked="true"
+
                         android:text="login using password"
                         android:textSize="14dp"
                         android:layout_weight="1"/>
