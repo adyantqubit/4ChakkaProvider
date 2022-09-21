@@ -1,10 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
+
+<!--commented and modified by ashish on 21-09-2022-->
+<!--Issue no- 4ch-48-->
+<!--Reason- to show correct quick access logo-->
+<!--<de.hdodenhof.circleimageview.CircleImageView xmlns:android="http://schemas.android.com/apk/res/android"-->
+<!--    android:id="@+id/info_text"-->
+
+<!--    android:src="@mipmap/ic_launcher_4"-->
+<!--    android:layout_width="wrap_content"-->
+<!--    android:layout_height="wrap_content"-->
+<!--    />-->
+
 <de.hdodenhof.circleimageview.CircleImageView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/info_text"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:padding="8dp"
-    android:src="@mipmap/ic_launcher_3" />
+android:id="@+id/info_text"
+
+android:src="@mipmap/ic_launcher_5_foreground"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+    />
+<!--end of code modification-->
 
 
 

@@ -10,7 +10,7 @@
         android:layout_width="70dp"
         android:layout_height="70dp"
         android:layout_marginTop="8dp"
-        android:src="@mipmap/ic_launcher_3"
+        android:src="@mipmap/ic_launcher_4"
         tools:ignore="ContentDescription" />
 
 </FrameLayout>

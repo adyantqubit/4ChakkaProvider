@@ -679,14 +679,27 @@ public class MainActivity extends BaseActivity implements
 
     @Override
     protected void onDestroy() {
-        super.onDestroy();
+/**
+ * Commented and modified by ashish on 21-09-2022
+ * Reason - below code destroys current view before un registering some objects
+ */
+//        super.onDestroy();
+//
+////        if (floatingWidgetIntent != null)
+////            stopService(floatingWidgetIntent);
+////         if (gpsServiceIntent != null) stopService(gpsServiceIntent);
+//
+//        //unregisterReceiver(myReceiver);
+//        if (runnable != null) handler.removeCallbacks(runnable);
+
 
 //        if (floatingWidgetIntent != null)
 //            stopService(floatingWidgetIntent);
 //         if (gpsServiceIntent != null) stopService(gpsServiceIntent);
-
+        presenter.detachView();
         //unregisterReceiver(myReceiver);
         if (runnable != null) handler.removeCallbacks(runnable);
+        super.onDestroy();
     }
 
     private boolean isServiceRunning() {
