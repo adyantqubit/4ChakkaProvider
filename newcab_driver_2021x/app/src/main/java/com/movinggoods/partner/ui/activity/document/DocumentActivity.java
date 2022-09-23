@@ -275,7 +275,25 @@ public class DocumentActivity extends BaseActivity implements DocumentIView, Eas
             presenter.postUploadDocuments(params, file);
         } else {
             hideLoading();
-            Toasty.error(this, getString(R.string.add_all_documents), Toast.LENGTH_SHORT, true).show();
+            /**
+             * Commented and modified by Ashish dewanga on 23-09-2022
+             * Issue No- Chakka-69
+             * Reason- To add different messages for different no of documents
+             */
+//            Toasty.error(this, getString(R.string.add_all_documents), Toast.LENGTH_SHORT, true).show();
+            int count=0;
+            for (Document document : documents) {
+                if (TextUtils.isEmpty(document.getIdVal()) && document.getImgFile() == null) {
+                    count++;
+                }
+            }
+            if(count>1)
+                Toasty.error(this, getString(R.string.add_all_documents), Toast.LENGTH_SHORT, true).show();
+            else
+                Toasty.error(this, getString(R.string.add_one_document), Toast.LENGTH_SHORT, true).show();
+            /**
+             * End of code modification
+             */
         }
     }
 

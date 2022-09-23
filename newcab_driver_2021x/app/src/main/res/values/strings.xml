@@ -340,7 +340,8 @@
     <string name="Add">add</string>
     <string name="edit">Edit</string>
     <string name="no_document_available">No documents available</string>
-    <string name="add_all_documents">Please add all documents</string>
+    <string name="add_all_documents">Please add all the required documents</string>
+    <string name="add_one_document">Please add the required document</string>
     <string name="change_document">Change Document</string>
     <string name="no_document_changed">Change any document and submit</string>
     <string name="invalid_img_file">Select proper image file</string>
