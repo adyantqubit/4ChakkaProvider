@@ -134,6 +134,8 @@ public interface ApiInterface {
     @POST("api/provider/forgot/password/email")
     Observable<ForgotResponse1> forgotPassword1(@Field("email") String email);
 
+
+
     @FormUrlEncoded
     @POST("api/provider/reset/password")
     Observable<Object> resetPassword(@FieldMap HashMap<String, Object> params);
