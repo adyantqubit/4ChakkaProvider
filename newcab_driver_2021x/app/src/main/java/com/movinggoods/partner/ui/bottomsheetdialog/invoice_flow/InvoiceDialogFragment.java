@@ -112,6 +112,18 @@ public class InvoiceDialogFragment extends BaseFragment implements InvoiceDialog
             if(datum.getPaymentMode().equals("CASH")){
                 lblPaymentType.setText("CASH");
             }
+
+            /**
+             * Added by Manisha date-22/09/2022
+             * Issue - 4ch-83
+             * Reason - card shown in place of cash in invoice
+             */
+            else if(datum.getPaymentMode().equals("CASH+Wallet")){
+                lblPaymentType.setText("CASH");
+            }
+            /**
+             * end of code
+             */
             /**
              * Added by Ashish on 03-09-2022
              * Reason to show wallet image if full payment shown from waller
