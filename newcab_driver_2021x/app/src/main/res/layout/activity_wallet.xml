@@ -98,7 +98,7 @@
                         android:layout_weight="1"
                         android:background="@color/window_background"
                         android:hint="100"
-                        android:inputType="numberDecimal"
+                        android:inputType="number"
                         android:labelFor="@+id/tvSubmit"
                         android:padding="15dp"
                         android:textSize="@dimen/text_14" />

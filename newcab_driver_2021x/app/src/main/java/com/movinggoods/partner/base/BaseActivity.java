@@ -260,7 +260,16 @@ public abstract class BaseActivity extends AppCompatActivity implements MvpView 
                     if (!SharedHelper.getKey(this, "refresh_token").equalsIgnoreCase(""))
                         refreshToken();
                     else {
-                        Toasty.error(this, getString(R.string.unauthenticated), Toast.LENGTH_SHORT).show();
+                        //Commented by Manisha Date-23/09/2022
+                        // Toasty.error(this, getString(R.string.unauthenticated), Toast.LENGTH_SHORT).show();
+
+                        /**
+                         * Added by Manisha Date-23/09/2022
+                         * Issue - CHAKKA-76
+                         * Reason - when driver-login in other mobile with same credential then unauthenticated message shown
+                         */
+                        Toasty.error(this,""+jsonObject.getString("error"), Toast.LENGTH_SHORT).show();
+                        //End of added code
                         Utilities.LogoutApp(this);
                     }
                 } else if (responseCode == 422) {

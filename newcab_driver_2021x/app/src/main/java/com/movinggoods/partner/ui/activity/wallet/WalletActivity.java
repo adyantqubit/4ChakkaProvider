@@ -54,6 +54,7 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
+import es.dmoral.toasty.Toasty;
 
 import static com.movinggoods.partner.ui.activity.payment.PaymentActivity.PICK_PAYMENT_METHOD;
 
@@ -106,7 +107,14 @@ public class WalletActivity extends BaseActivity implements WalletIView {
     @Override
     public void initView() {
         ButterKnife.bind(this);
-        etRequestAmt.setKeyListener(new DigitsInputFilter());
+        /**
+         * Commented on 23/09/2022
+         * Issue - CHAKKA-91
+         * Reason-To restrict user to input amount in decimal or in paisa
+         */
+        //etRequestAmt.setKeyListener(new DigitsInputFilter());
+        //End of comment
+
         mPresenter.attachView(this);
         registerReceiver(myReceiver, new IntentFilter(MyFireBaseMessagingService.INTENT_FILTER));
         setSupportActionBar(toolbar);
@@ -173,7 +181,8 @@ public class WalletActivity extends BaseActivity implements WalletIView {
         switch (view.getId()) {
             case R.id.addAmount:
                 if (etRequestAmt.getText().toString().trim().isEmpty()) {
-                    Toast.makeText(activity(), getString(R.string.invalid_amount), Toast.LENGTH_SHORT).show();
+//                    Toast.makeText(activity(), getString(R.string.invalid_amount), Toast.LENGTH_SHORT).show();
+                    Toasty.info(activity(), getString(R.string.invalid_amount), Toast.LENGTH_SHORT).show();
                     return;
                 } else if (Float.parseFloat(etRequestAmt.getText().toString().trim()) <= 0) {
                     Toast.makeText(getApplicationContext(),
@@ -217,7 +226,15 @@ public class WalletActivity extends BaseActivity implements WalletIView {
 
     public void onPaymentError(int code, String response) {
         try {
-            Toast.makeText(this, "Payment failed: " + code + " " + response, Toast.LENGTH_SHORT).show();
+            // Commented by Manisha Date-23/09/2022
+            // Toast.makeText(this, "Payment failed: " + code + " " + response, Toast.LENGTH_SHORT).show();
+
+            /**
+             * Added by Manisha Date-23/09/2022
+             * Issue - CHAKKA-88
+             * Reason - when user cancel the payment then a message should be displayed 'payment cancelled'
+             */
+            Toast.makeText(this, " " + response, Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
             Log.e(TAG, "Exception in onPaymentError", e);
         }

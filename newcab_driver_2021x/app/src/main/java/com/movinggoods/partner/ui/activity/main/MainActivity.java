@@ -1087,7 +1087,15 @@ public class MainActivity extends BaseActivity implements
 
     @Override
     public void onSuccess(TripResponse response) {
-
+        /**
+         * Added by Manisha date-26/09/2022
+         * Issue - 116
+         * Reason - when driver wallet reach to min_negative_bal then one page will open ,on this page total -ve amount initially displayed previous amount.
+         */
+        Constants.userWalletBalance=""+Math.abs((double) response.getProviderDetails().getWalletBalance());
+        /**
+         * End of added code
+         */
         String accountStatus = response.getAccountStatus();
         String serviceStatus = response.getServiceStatus();
 
