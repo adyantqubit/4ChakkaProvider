@@ -188,13 +188,14 @@
 
                             <ImageView
                                 android:id="@+id/upcoming_payment"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
+                                android:layout_width="@dimen/_50sdp"
+                                android:layout_height="50dp"
                                 android:layout_gravity="center"
+                                android:layout_marginTop="@dimen/_1sdp"
                                 android:contentDescription="@string/app_name"
-                                android:padding="@dimen/_5sdp"
+                               android:layout_margin="@dimen/_1sdp"
                                 android:scaleType="fitXY"
-                                android:src="@drawable/ic_money"
+                                android:src="@drawable/ic_rupee"
                                 tools:ignore="VectorDrawableCompat" />
 
                             <TextView
