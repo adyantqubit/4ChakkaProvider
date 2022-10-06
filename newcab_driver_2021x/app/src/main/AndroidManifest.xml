@@ -45,7 +45,7 @@
         tools:ignore="GoogleAppIndexingWarning">
         <activity
             android:name="com.movinggoods.partner.ui.activity.account.AccountActivity"
-            android:label="@string/app_name"
+            android:label="Account"
             android:screenOrientation="portrait"
              />
         <activity

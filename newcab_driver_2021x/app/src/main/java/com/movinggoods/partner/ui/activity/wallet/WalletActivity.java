@@ -23,8 +23,29 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 /**
-* Added by Ashish
-*/
+ * Added by Ashish on 25-09-2022
+ * Issue No - Chakka-92
+ * Reason - Payment gateway integration
+ */
+//import com.cashfree.pg.api.CFPaymentGatewayService;
+//import com.cashfree.pg.core.api.CFSession;
+//import com.cashfree.pg.core.api.CFTheme;
+//import com.cashfree.pg.core.api.callback.CFCheckoutResponseCallback;
+//import com.cashfree.pg.core.api.utils.CFErrorResponse;
+//import com.cashfree.pg.ui.api.CFDropCheckoutPayment;
+//import com.cashfree.pg.ui.api.CFPaymentComponent;
+/**
+ * End of code addition
+ */
+import com.cashfree.pg.api.CFPaymentGatewayService;
+import com.cashfree.pg.core.api.CFSession;
+import com.cashfree.pg.core.api.CFTheme;
+import com.cashfree.pg.core.api.callback.CFCheckoutResponseCallback;
+import com.cashfree.pg.core.api.utils.CFErrorResponse;
+import com.cashfree.pg.ui.api.CFDropCheckoutPayment;
+import com.cashfree.pg.ui.api.CFPaymentComponent;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.movinggoods.partner.MvpApplication;
 import com.movinggoods.partner.common.fcm.MyFireBaseMessagingService;
 import com.movinggoods.partner.data.network.model.Request_;
@@ -54,11 +75,23 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
-import es.dmoral.toasty.Toasty;
 
 import static com.movinggoods.partner.ui.activity.payment.PaymentActivity.PICK_PAYMENT_METHOD;
 
-public class WalletActivity extends BaseActivity implements WalletIView {
+/**
+ * Commented by Ashish on 25-09-2022
+ */
+//public class WalletActivity extends BaseActivity implements WalletIView  {
+/**
+ * Added by Ashish on 25-09-2022
+ * Issue No - Chakka-92
+ * Reason - Payment gateway integration
+ */
+
+public class WalletActivity extends BaseActivity implements WalletIView , CFCheckoutResponseCallback {
+    /**
+     * End of code addition
+     */
 
     String TAG = "WalletActivity";
     @BindView(R.id.toolbar)
@@ -85,6 +118,16 @@ public class WalletActivity extends BaseActivity implements WalletIView {
     public static Request_ DATUM = null;
     String orderID = "";
     String token = "";
+
+    /**
+     * Added by Ashish on 25-09-2022
+     * Issue No - Chakka-92
+     * Reason - Payment gateway integration
+     */
+    CFSession.Environment cfEnvironment = CFSession.Environment.SANDBOX;
+    /**
+     * End of code addition
+     */
 
     private BroadcastReceiver myReceiver = new BroadcastReceiver() {
         @Override
@@ -120,6 +163,21 @@ public class WalletActivity extends BaseActivity implements WalletIView {
         setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setTitle(getString(R.string.wallet));
+
+        /**
+         * Added by Ashish on 25-09-2022
+         * Issue No - Chakka-92
+         * Reason - Payment gateway integration
+         */
+        try {
+            CFPaymentGatewayService.getInstance().setCheckoutCallback(this);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        /**
+         * End of code addition
+         */
+
         showLoading();
         if (SharedHelper.getIntKey(this, "card") == 0 || SharedHelper.getIntKey(this, "online") == 0) ivRequestMoney.setVisibility(View.GONE);
         else ivRequestMoney.setVisibility(View.VISIBLE);
@@ -143,7 +201,6 @@ public class WalletActivity extends BaseActivity implements WalletIView {
         //Toast.makeText(getApplicationContext(),"your"+DATUM.getStatus(),Toast.LENGTH_SHORT).show();
 
     }
-
 
 
 
@@ -191,8 +248,19 @@ public class WalletActivity extends BaseActivity implements WalletIView {
                     return;
                 } else {
                     if(SharedHelper.getIntKey(this, "online") != 0){
-                        startPaymentRaz();
-                        //startPaymentCashfree();
+                        /**
+                         * Commented by Ashish
+                         */
+                        //startPaymentRaz();
+                        /**
+                         * Added by Ashish on 25-09-2022
+                         * Issue No - Chakka-92
+                         * Reason - Payment gateway integration
+                         */
+                        startPaymentCashfree();
+                        /**
+                         * End of code addition
+                         */
                     }else {
                         Intent intent = new Intent(activity(), PaymentActivity.class);
                         intent.putExtra("hideCash", true);
@@ -279,11 +347,11 @@ public class WalletActivity extends BaseActivity implements WalletIView {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         ButterKnife.bind(this);
-//        try {
-//            CFPaymentGatewayService.getInstance().setCheckoutCallback(this);
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
+        try {
+            CFPaymentGatewayService.getInstance().setCheckoutCallback(this);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
@@ -387,6 +455,87 @@ public class WalletActivity extends BaseActivity implements WalletIView {
             e.printStackTrace();
         }
     }
+
+    /**
+     * Added by Ashish on 25-09-2022
+     * Issue No - Chakka-92
+     * Reason - Payment gateway integration
+     */
+    private void startPaymentCashfree() {
+        mPresenter.createCashfreeOrder(etRequestAmt.getText().toString());
+    }
+
+    @Override
+    public void onCreateCashfreeOrderSuccess(JsonObject obj) {
+        initiateCashfreePayment(obj);
+    }
+
+    private void initiateCashfreePayment(JsonObject obj) {
+        JsonElement je=obj.get("order_id");
+        String order_id=je.getAsString();
+        je=obj.get("order_token");
+        String order_token=je.getAsString();
+
+        try {
+            CFSession cfSession = new CFSession.CFSessionBuilder()
+                    .setEnvironment(cfEnvironment)
+                    .setOrderToken(order_token)
+                    .setOrderId(order_id)
+                    .build();
+            CFPaymentComponent cfPaymentComponent = new CFPaymentComponent.CFPaymentComponentBuilder()
+                    // Shows only Card and UPI modes
+                    .add(CFPaymentComponent.CFPaymentModes.CARD)
+                    .add(CFPaymentComponent.CFPaymentModes.UPI)
+                    .build();
+            // Replace with your application's theme colors
+            CFTheme cfTheme = new CFTheme.CFThemeBuilder()
+                    .setNavigationBarBackgroundColor("#fc2678")
+                    .setNavigationBarTextColor("#ffffff")
+                    .setButtonBackgroundColor("#fc2678")
+                    .setButtonTextColor("#ffffff")
+                    .setPrimaryTextColor("#000000")
+                    .setSecondaryTextColor("#000000")
+                    .build();
+            CFDropCheckoutPayment cfDropCheckoutPayment = new CFDropCheckoutPayment.CFDropCheckoutPaymentBuilder()
+                    .setSession(cfSession)
+                    //.setCFUIPaymentModes(cfPaymentComponent)
+                    .setCFNativeCheckoutUITheme(cfTheme)
+                    .build();
+            CFPaymentGatewayService gatewayService = CFPaymentGatewayService.getInstance();
+            gatewayService.doPayment(WalletActivity.this, cfDropCheckoutPayment);
+        } catch (Exception exception) {
+            exception.printStackTrace();
+        }
+    }
+
+    @Override
+    public void onPaymentVerify(String s) {
+        try {
+            Toast.makeText(this, "Payment Successful "+s, Toast.LENGTH_LONG).show();
+            addMoneyCashfree();
+        } catch (Exception e) {
+            Log.e(TAG, "Exception in onPaymentSuccess", e);
+        }
+    }
+
+    @Override
+    public void onPaymentFailure(CFErrorResponse cfErrorResponse, String s) {
+        try {
+            Toast.makeText(this, "Payment failed: " +cfErrorResponse+"\n"+s, Toast.LENGTH_LONG).show();
+        } catch (Exception e) {
+            Log.e(TAG, "Exception in onPaymentError", e);
+        }
+    }
+
+    private void addMoneyCashfree() {
+
+        showLoading();
+        mPresenter.addMoneyCashfree(etRequestAmt.getText().toString());
+    }
+
+    /**
+     * End of code addition
+     */
 
 //    private void startPaymentCashfree() {
 //        HashMap<String, Object> order = new HashMap<>();

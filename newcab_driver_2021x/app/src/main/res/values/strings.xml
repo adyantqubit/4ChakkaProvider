@@ -99,6 +99,9 @@
     <string name="other_payment">Other Payments</string>
     <string name="change_card_for_payments">Change card for payments</string>
     <string name="wallet">Wallet</string>
+<!--    Added by Ashish for payment gateway-->
+    <string name="withdraw">Withdraw Money</string>
+<!--    end of code addition-->
     <string name="passbook">Passbook</string>
     <string name="help">Help</string>
     <string name="share">Share</string>
@@ -224,12 +227,16 @@
     <string name="choose_city">Choose City</string>
 
     <string name="invalid_first_name">Please enter first name</string>
-    <string name="invalid_account_holder_name">Please enter account holder name</string>
+
     <!--Added by-Ashish on 15-06-2022    -->
+    <string name="invalid_account_holder_name">Please enter account holder name</string>
+    <string name="invalid_account_holder_address">Please enter Address</string>
     <string name="invalid_first_name_structure1">Please provide valid first name</string>
     <string name="invalid_first_name_structure2">First name can not be just numbers</string>
     <string name="invalid_account_holder_name_structure1">Please provide valid account holder name</string>
     <string name="invalid_account_holder_name_structure2">Account holder name can not be just numbers</string>
+    <string name="invalid_account_holder_address_structure1">Please provide valid Address</string>
+    <string name="invalid_account_holder_address_structure2">Address can not be just numbers</string>
     <!--Completion of added code    -->
     <string name="invalid_last_name">Please enter last name</string>
     <!--Added by-Ashish on 15-06-2022    -->

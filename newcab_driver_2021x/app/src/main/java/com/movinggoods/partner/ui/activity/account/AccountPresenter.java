@@ -1,5 +1,9 @@
 package com.movinggoods.partner.ui.activity.account;
-
+/**
+ * Created by Ashish on 02-10-2022
+ * Issue No - Chakka-129
+ * Reason - Payment gateway integration
+ */
 import com.movinggoods.partner.base.BasePresenter;
 import com.movinggoods.partner.data.network.APIClient;
 

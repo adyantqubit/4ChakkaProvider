@@ -59,4 +59,29 @@ public class WalletPresenter<V extends WalletIView> extends BasePresenter<V> imp
 //                .subscribe(getMvpView()::onSuccess, getMvpView()::onError));
 //    }
 
+    /**
+     * Added by Ashish on 25-09-2022
+     * Issue No - Chakka-92
+     * Reason - Payment gateway integration
+     */
+    public void createCashfreeOrder(String amount) {
+        getCompositeDisposable().add(APIClient
+                .getAPIClient()
+                .createCashfreeOrder(amount)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(getMvpView()::onCreateCashfreeOrderSuccess, getMvpView()::onError));
+    }
+
+    public void addMoneyCashfree(String amount) {
+        getCompositeDisposable().add(APIClient
+                .getAPIClient()
+                .addMoneyCashfree(amount)
+                .observeOn(AndroidSchedulers.mainThread())
+                .subscribeOn(Schedulers.io())
+                .subscribe(getMvpView()::onSuccess, getMvpView()::onError));
+    }
+    /**
+     * End of code addition
+     */
 }

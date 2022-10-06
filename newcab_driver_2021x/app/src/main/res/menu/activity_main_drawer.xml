@@ -11,6 +11,17 @@
         <item
             android:id="@+id/nav_wallet"
             android:title="@string/wallet" />
+<!--        /**-->
+<!--        * Added by Ashish on 26-09-2022-->
+<!--        * Issue No - Chakka-129-->
+<!--        * Reason - Payment gateway integration-->
+<!--        */-->
+        <item
+            android:id="@+id/nav_withdraw"
+            android:title="@string/withdraw" />
+<!--        /**-->
+<!--        * End of code addition-->
+<!--        */-->
         <item
             android:id="@+id/nav_summary"
             android:title="@string/summary" />

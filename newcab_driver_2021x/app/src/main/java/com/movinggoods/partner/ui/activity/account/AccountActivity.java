@@ -1,4 +1,9 @@
 package com.movinggoods.partner.ui.activity.account;
+/**
+ * Created by Ashish on 02-10-2022
+ * Issue No - Chakka-129
+ * Reason - Payment gateway integration
+ */
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -36,8 +41,8 @@ public class AccountActivity extends BaseActivity implements AccountIView {
 
     String TAG = "AccountActivity";
 
-    @BindView(R.id.account_holder_name)
-    EditText accountHolderName;
+    @BindView(R.id.address)
+    EditText accountHolderAddress;
     @BindView(R.id.account_number)
     EditText accountNumber;
     @BindView(R.id.ifsc_code)
@@ -61,7 +66,6 @@ public class AccountActivity extends BaseActivity implements AccountIView {
     public void initView() {
         ButterKnife.bind(this);
         presenter.attachView(this);
-
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         getSupportActionBar().setTitle("Account");
         showLoading();
@@ -79,11 +83,11 @@ public class AccountActivity extends BaseActivity implements AccountIView {
             public void onClick(View v) {
                 if (addAccount.getText().toString().equals("ADD ACCOUNT")) {
                     if (validate()) {
-                        String accHolderName = accountHolderName.getText().toString();
+                        String accHolderAddress = accountHolderAddress.getText().toString();
                         String accNumber = accountNumber.getText().toString();
                         String ifscno = ifscCode.getText().toString();
                         Map<String, String> map = new HashMap<>();
-                        map.put("account_holder_name", accHolderName);
+                        map.put("account_holder_address", accHolderAddress);
                         map.put("account_number", accNumber);
                         map.put("ifsc_code", ifscno);
                         showLoading();
@@ -95,7 +99,7 @@ public class AccountActivity extends BaseActivity implements AccountIView {
                         Toasty.error(AccountActivity.this, "Please enter withdraw amount", Toast.LENGTH_SHORT).show();
                     }
                     else if(Integer.parseInt(withdrawAmt.getText().toString())==0){
-                        Toasty.error(AccountActivity.this, "0 amount can not be withdrawn", Toast.LENGTH_SHORT).show();
+                        Toasty.error(AccountActivity.this, "Please enter valid amount", Toast.LENGTH_SHORT).show();
                     }
                     else{
                         Map<String, String> map = new HashMap<>();
@@ -142,20 +146,20 @@ public class AccountActivity extends BaseActivity implements AccountIView {
             acc_title.setText("Your Account Details");
             if(account.getStatus().equals("pending")){
                 Toasty.info(this,"Please wait for account approval",Toast.LENGTH_LONG).show();
-                accountHolderName.setText(account.getAccountHolderName());
+                accountHolderAddress.setText(account.getAccountHolderAddress());
                 accountNumber.setText(account.getAccountNumber());
                 ifscCode.setText(account.getIfscCode());
-                accountHolderName.setEnabled(false);
+                accountHolderAddress.setEnabled(false);
                 accountNumber.setEnabled(false);
                 ifscCode.setEnabled(false);
                 withdrawAmt.setVisibility(View.INVISIBLE);
                 addAccount.setText("WITHDRAW");
                 addAccount.setVisibility(View.INVISIBLE);
             }else {
-                accountHolderName.setText(account.getAccountHolderName());
+                accountHolderAddress.setText(account.getAccountHolderAddress());
                 accountNumber.setText(account.getAccountNumber());
                 ifscCode.setText(account.getIfscCode());
-                accountHolderName.setEnabled(false);
+                accountHolderAddress.setEnabled(false);
                 accountNumber.setEnabled(false);
                 ifscCode.setEnabled(false);
                 withdrawAmt.setVisibility(View.VISIBLE);
@@ -172,7 +176,7 @@ public class AccountActivity extends BaseActivity implements AccountIView {
                     .setPositiveButton("Yes", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
-                            accountHolderName.setEnabled(true);
+                            accountHolderAddress.setEnabled(true);
                             accountNumber.setEnabled(true);
                             ifscCode.setEnabled(true);
                             //addAccount.setEnabled(true);
@@ -210,16 +214,16 @@ public class AccountActivity extends BaseActivity implements AccountIView {
     private boolean validate() {
         //validate all data before sending it to backend
 
-        if (accountHolderName.getText().toString().trim().isEmpty()) {
-            accountHolderName.setError(getString(R.string.invalid_account_holder_name));
-            accountHolderName.requestFocus();
+        if (accountHolderAddress.getText().toString().trim().isEmpty()) {
+            accountHolderAddress.setError(getString(R.string.invalid_account_holder_address));
+            accountHolderAddress.requestFocus();
             // Toasty.error(this, getString(R.string.invalid_first_name), Toast.LENGTH_SHORT, true).show();
             return false;
         }
 
-        else  if(!accountHolderName.getText().toString().matches( ".*[a-z A-Z]+.*" )){
-            accountHolderName.setError(getString(R.string.invalid_account_holder_name_structure2));
-            accountHolderName.requestFocus();
+        else  if(!accountHolderAddress.getText().toString().matches( ".*[a-z A-Z]+.*" )){
+            accountHolderAddress.setError(getString(R.string.invalid_account_holder_address_structure2));
+            accountHolderAddress.requestFocus();
             return false;
         }
 

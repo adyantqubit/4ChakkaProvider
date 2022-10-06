@@ -299,13 +299,6 @@ public interface ApiInterface {
     @GET("api/provider/settings")
     Observable<SettingsResponse> getServices(@Query("city_id") int cityId);
 
-    @GET("api/provider/account")
-    Observable<AccountResponse> getAccount();
-    @POST("api/provider/account")
-    Observable<AccountResponse> addAccount(@QueryMap Map<String, String> params);
-
-    @POST("api/provider/withdrawAmount")
-    Observable<Object> withdrawAmount(@QueryMap Map<String, String> params);
 
     @FormUrlEncoded
     @POST("api/provider/checkPhoneExists")
@@ -323,6 +316,34 @@ public interface ApiInterface {
     @POST("api/provider/oauth/token/socialsignin")
     Observable<User> socialsignin(@FieldMap HashMap<String, Object> params);
 
+    /**
+     * End of code addition
+     */
+
+    /**
+     * Added by Ashish on 25-09-2022
+     * Issue No - Chakka-92
+     * Reason - Payment gateway integration
+     */
+    @FormUrlEncoded
+    @POST("api/provider/createCashfreeOrder")
+    Observable<JsonObject> createCashfreeOrder(@Field("amount") String amount);
+
+    @FormUrlEncoded
+    @POST("api/provider/addMoneyCashfree")
+    Observable<WalletMoneyAddedResponse> addMoneyCashfree(@Field("amount") String amount);
+
+    @GET("api/provider/account")
+    Observable<AccountResponse> getAccount();
+    @POST("api/provider/account")
+    Observable<AccountResponse> addAccount(@QueryMap Map<String, String> params);
+
+    @POST("api/provider/withdrawAmount")
+    Observable<Object> withdrawAmount(@QueryMap Map<String, String> params);
+
+    /**
+     * End of code addition
+     */
 //    @Headers({"Content-Type: application/json",
 //            "x-api-version: 2022-01-01",
 //            "x-client-id: <App ID>",

@@ -10,9 +10,9 @@ public class AccountResponse {
     @SerializedName("id")
     @Expose
     private int id;
-    @SerializedName("account_holder_name")
+    @SerializedName("account_holder_address")
     @Expose
-    private String accountHolderName;
+    private String accountHolderAddress;
     @SerializedName("account_number")
     @Expose
     private String accountNumber;
@@ -30,12 +30,12 @@ public class AccountResponse {
 
     private String status;
 
-    public String getAccountHolderName() {
-        return accountHolderName;
+    public String getAccountHolderAddress() {
+        return accountHolderAddress;
     }
 
-    public void setAccountHolderName(String accountHolderName) {
-        this.accountHolderName = accountHolderName;
+    public void setAccountHolderAddress(String accountHolderAddress) {
+        this.accountHolderAddress = accountHolderAddress;
     }
 
     public String getAccountNumber() {

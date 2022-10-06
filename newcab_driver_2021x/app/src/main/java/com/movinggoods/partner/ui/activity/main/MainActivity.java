@@ -105,6 +105,7 @@ import com.movinggoods.partner.data.network.model.LatLngFireBaseDB;
 import com.movinggoods.partner.data.network.model.SettingsResponse;
 import com.movinggoods.partner.data.network.model.TripResponse;
 import com.movinggoods.partner.data.network.model.UserResponse;
+import com.movinggoods.partner.ui.activity.account.AccountActivity;
 import com.movinggoods.partner.ui.activity.add_card.AddCardActivity;
 import com.movinggoods.partner.ui.activity.document.DocumentActivity;
 /**
@@ -731,6 +732,17 @@ public class MainActivity extends BaseActivity implements
             case R.id.nav_wallet:
                 startActivity(new Intent(this, WalletActivity.class));
                 break;
+            /**
+             * Added by Ashish on 26-09-2022
+             * Issue No - Chakka-129
+             * Reason - Payment gateway integration
+             */
+            case R.id.nav_withdraw:
+                startActivity(new Intent(getApplicationContext(), AccountActivity.class));
+                break;
+            /**
+             * End of code addition
+             */
             case R.id.nav_summary:
                 startActivity(new Intent(this, SummaryActivity.class));
                 break;

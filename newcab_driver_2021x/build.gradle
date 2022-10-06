@@ -18,19 +18,35 @@ allprojects {
     repositories {
         google()
         jcenter()
-        maven {
-            url  "https://cardinalcommerce.bintray.com/android"
-            credentials {
-                username 'braintree-team-sdk@cardinalcommerce'
-                password '220cc9476025679c4e5c843666c27d97cfb0f951'
-            }
-        }
+        /**
+         * Commented by Ashish on 25-09-2022
+         * username password expired
+         */
+//        maven {
+//            url  "https://cardinalcommerce.bintray.com/android"
+//            credentials {
+//                username 'braintree-team-sdk@cardinalcommerce'
+//                password '220cc9476025679c4e5c843666c27d97cfb0f951'
+//            }
+//        }
+
+        /**
+         * End of comment
+         */
         maven { url "https://jitpack.io" }
         maven { url 'https://maven.google.com/' }
+        /**
+         * Added by Ashish on 25-09-2022
+         * Issue No - Chakka-92
+         * Reason - Payment gateway integration
+         */
         maven
                 {
                     url 'https://maven.cashfree.com/release'
                 }
+        /**
+         * End of code addition
+         */
     }
 }
 
