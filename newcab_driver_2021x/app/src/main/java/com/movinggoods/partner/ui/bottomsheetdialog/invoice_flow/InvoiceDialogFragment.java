@@ -200,6 +200,7 @@ public class InvoiceDialogFragment extends BaseFragment implements InvoiceDialog
     @Override
     public void onSuccess(Object message) {
         hideLoading();
+        getFragmentManager().beginTransaction().remove(this).commitAllowingStateLoss();
         //activity().sendBroadcast(new Intent("INTENT_FILTER"));
         onDestroy();
     }

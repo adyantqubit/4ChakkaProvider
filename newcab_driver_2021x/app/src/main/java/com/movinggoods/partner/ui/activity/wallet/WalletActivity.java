@@ -75,6 +75,7 @@ import java.util.Map;
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
+import es.dmoral.toasty.Toasty;
 
 import static com.movinggoods.partner.ui.activity.payment.PaymentActivity.PICK_PAYMENT_METHOD;
 

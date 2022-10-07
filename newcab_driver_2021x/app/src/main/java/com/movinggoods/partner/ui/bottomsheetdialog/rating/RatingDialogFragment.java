@@ -16,9 +16,12 @@ import com.movinggoods.partner.R;
 import com.movinggoods.partner.base.BaseFragment;
 import com.movinggoods.partner.data.network.model.Rating;
 import com.movinggoods.partner.data.network.model.Request_;
+import com.movinggoods.partner.ui.activity.main.MainActivity;
+
 import androidx.fragment.app.Fragment;
 
 import java.util.HashMap;
+import java.util.Objects;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
@@ -103,6 +106,8 @@ public class RatingDialogFragment extends BaseFragment implements RatingDialogIV
     @Override
     public void onSuccess(Rating rating) {
         hideLoading();
+
+        getFragmentManager().beginTransaction().remove(this).commitAllowingStateLoss();
         //activity().sendBroadcast(new Intent("INTENT_FILTER"));
         onDestroy();
     }
