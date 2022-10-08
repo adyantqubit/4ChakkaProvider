@@ -45,7 +45,22 @@ public class WalletAdapter extends RecyclerView.Adapter<WalletAdapter.MyViewHold
         holder.tvId.setText(mWallets.get(position).getTransactionAlias());
         holder.tvDate.setText(parseDateToddMMyyyy(mWallets.get(position).getTransactions().get(0).getCreatedAt()));
 
-        if (mWallets.get(position).getTransactions().get(0).getType().equalsIgnoreCase("C")) {
+
+        /**
+         * Added by Manisha date-06/10/2022
+         * Issue - 75
+         * Reason - credited amount should be shown in green colour
+         */
+        double amount = 0;
+        String type="";
+        for(Transaction val :mWallets.get(position).getTransactions()){
+            if(val.getAmount()>amount) {
+                amount = val.getAmount();
+                type =  val.getType();
+            }
+        }
+
+        if ( type.equalsIgnoreCase("C")) {
             holder.tvAmt.setTextColor(ContextCompat.getColor(mContext, R.color.green));
             holder.tvAmt.setText(String.format("%s %s",
                     Constants.Currency,
@@ -86,6 +101,54 @@ public class WalletAdapter extends RecyclerView.Adapter<WalletAdapter.MyViewHold
                     * End of code addition
                     */
         }
+
+        /**
+         * Commented by Manisha Date-06/10/2022
+         */
+//        if ( mWallets.get(position).getTransactions().get(0).getType().equalsIgnoreCase("C")) {
+//            holder.tvAmt.setTextColor(ContextCompat.getColor(mContext, R.color.green));
+//            holder.tvAmt.setText(String.format("%s %s",
+//                    Constants.Currency,
+//                    /**
+//                    * Commented by Ashish
+//                    * Reason- to show decimal points
+//                    */
+//					//MvpApplication.getInstance().getNewNumberFormat(mWallets.get(position).getAmount())));
+//					/**
+//                    * End of comment
+//                    */
+//                    /**
+//                    * Added by Ashish
+//                    * Reason- to show decimal points
+//                    */
+//                      mWallets.get(position).getAmount()));
+//                      /**
+//                    * End of code addition
+//                    */
+//        } else {
+//            holder.tvAmt.setTextColor(ContextCompat.getColor(mContext, R.color.red));
+//            holder.tvAmt.setText(String.format("%s %s",
+//                    Constants.Currency,
+//                    /**
+//                     * Commented by- Ashish on 06-07-2022
+//                     * Reason- It rounds the decimal point. so amount always shows integer instead of float.
+//                     */
+//                    //MvpApplication.getInstance().getNewNumberFormat(mWallets.get(position).getAmount())));
+//                    /**
+//                     * end of comment
+//                     */
+//                     /**
+//                    * Added by Ashish
+//                    * Reason- to show decimal points
+//                    */
+//                      mWallets.get(position).getAmount()));
+//                    /**
+//                    * End of code addition
+//                    */
+//        }
+        /**
+         * End of comment
+         */
     }
 
 
