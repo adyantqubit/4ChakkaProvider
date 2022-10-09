@@ -512,7 +512,7 @@ public class WalletActivity extends BaseActivity implements WalletIView , CFChec
     @Override
     public void onPaymentVerify(String s) {
         try {
-            Toast.makeText(this, "Payment Successful "+s, Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Payment Successful ", Toast.LENGTH_LONG).show();
             addMoneyCashfree();
         } catch (Exception e) {
             Log.e(TAG, "Exception in onPaymentSuccess", e);
@@ -522,7 +522,7 @@ public class WalletActivity extends BaseActivity implements WalletIView , CFChec
     @Override
     public void onPaymentFailure(CFErrorResponse cfErrorResponse, String s) {
         try {
-            Toast.makeText(this, "Payment failed: " +cfErrorResponse+"\n"+s, Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Payment Failed ", Toast.LENGTH_LONG).show();
         } catch (Exception e) {
             Log.e(TAG, "Exception in onPaymentError", e);
         }
