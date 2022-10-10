@@ -233,6 +233,57 @@
         </LinearLayout>
 
 
+<!--        /**-->
+<!--        * Added by Ashish on 10-10-2022-->
+<!--        * Issue No- Chakka-145-->
+<!--        * Reason - to add goods type option at the time of booking-->
+<!--        */-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="15dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+            <LinearLayout
+                android:paddingEnd="10px"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:gravity="start"
+                    android:textSize="17sp"
+                    android:singleLine="true"
+                    android:text="Type of good :"
+                    android:textColor="@color/colorPrimaryText" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/goods_type"
+                    android:layout_width="wrap_content"
+                    android:textSize="17sp"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:gravity="start"
+                    android:singleLine="true"
+                    android:text=" "
+                    android:textColor="#666" />
+            </LinearLayout>
+
+        </LinearLayout>
+<!--        /**-->
+<!--        * End of code addition-->
+<!--        */-->
+
+
         <LinearLayout
             android:id="@+id/non_rental"
             android:layout_width="match_parent"

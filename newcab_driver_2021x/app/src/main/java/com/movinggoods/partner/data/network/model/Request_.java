@@ -25,6 +25,25 @@ public class Request_ {
     @Expose
     private RentalHourPackage rentalPackage;
 
+    /**
+     * Added by Ashish on 10-10-2022
+     * Issue No- Chakka-145
+     * Reason - to add goods type option at the time of booking
+     */
+    @SerializedName("goods_type")
+    @Expose
+    private String goodsType;
+
+    public String getGoodsType() {
+        return goodsType;
+    }
+
+    public void setGoodsType(String goodsType) {
+        this.goodsType = goodsType;
+    }
+    /**
+     * End of code addition
+     */
 
     public String getService_required() {
         return service_required;

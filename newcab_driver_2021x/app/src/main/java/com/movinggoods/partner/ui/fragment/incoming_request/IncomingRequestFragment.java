@@ -104,6 +104,16 @@ public class IncomingRequestFragment extends BaseFragment implements IncomingReq
     @BindView(R.id.rental_DistanceUser)
     TextView rental_DistanceUser;
 
+    /**
+     * Added by Ashish on 10-10-2022
+     * Issue No- Chakka-145
+     * Reason - to add goods type option at the time of booking
+     */
+    @BindView(R.id.goods_type)
+    TextView goodsType;
+    /**
+     * End of code addition
+     */
     private IncomingRequestPresenter presenter = new IncomingRequestPresenter();
     private Context context;
     public static CountDownTimer countDownTimer;
@@ -137,6 +147,15 @@ public class IncomingRequestFragment extends BaseFragment implements IncomingReq
         Bundle b=getArguments();
         thisProviderId=getArguments().getInt("someid");
         if (data != null) {
+            /**
+             * Added by Ashish on 10-10-2022
+             * Issue No- Chakka-145
+             * Reason - to add goods type option at the time of booking
+             */
+            goodsType.setText(data.getGoodsType());
+            /**
+             * End of code addition
+             */
             lblUserName.setText(String.format("%s %s", data.getUser().getFirstName(),
                     data.getUser().getLastName()));
             ratingUser.setRating(Float.parseFloat(data.getUser().getRating()));
