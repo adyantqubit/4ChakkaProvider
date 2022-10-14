@@ -129,10 +129,21 @@ public class AccountActivity extends BaseActivity implements AccountIView {
     @Override
     public void onAddAccountSuccess(AccountResponse account) {
         //if account is save successfully then show success msg and start main activity
-        Toasty.success(this,getString(R.string.account_added)).show();
         hideLoading();
-        startActivity(new Intent(AccountActivity.this, MainActivity.class));
-        finish();
+        AlertDialog.Builder builder=new AlertDialog.Builder(AccountActivity.this);
+        builder.setMessage(""+getString(R.string.account_added))
+                .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        startActivity(new Intent(AccountActivity.this, MainActivity.class));
+                        finish();
+                    }
+                });
+        AlertDialog alert=builder.create();
+        alert.show();
+        //Toasty.success(this,getString(R.string.account_added)).show();
+
+
     }
 
     @Override
@@ -203,12 +214,25 @@ public class AccountActivity extends BaseActivity implements AccountIView {
     public void onWithdrawSuccess(Object msg) {
         String message=msg.toString();
         hideLoading();
-        if(message.equals("withdrawal amount more than wallet amount"))
-            Toasty.error(AccountActivity.this, ""+message, Toast.LENGTH_LONG).show();
-        else
-            Toasty.success(AccountActivity.this, ""+message, Toast.LENGTH_LONG).show();
-        startActivity(new Intent(AccountActivity.this, MainActivity.class));
-        finish();
+        if(message.equals("withdrawal amount more than wallet amount")) {
+            Toasty.error(AccountActivity.this, "" + message, Toast.LENGTH_LONG).show();
+        }
+        else {
+
+            AlertDialog.Builder builder=new AlertDialog.Builder(AccountActivity.this);
+            builder.setMessage(""+message)
+                    .setPositiveButton("OK", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            startActivity(new Intent(AccountActivity.this, MainActivity.class));
+                            finish();
+                        }
+                    });
+            AlertDialog alert=builder.create();
+            alert.show();
+            //Toasty.success(AccountActivity.this, "" + message, Toast.LENGTH_LONG).show();
+        }
+
     }
 
     private boolean validate() {
