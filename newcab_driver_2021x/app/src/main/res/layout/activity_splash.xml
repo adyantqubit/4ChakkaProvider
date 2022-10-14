@@ -14,6 +14,7 @@ tools:context=".ui.activity.splash.SplashActivity">
         android:layout_width="393dp"
         android:layout_height="277dp"
         android:foregroundGravity="center"
+        android:fontFamily="@font/roboto_medium"
         android:src="@drawable/gadi"
         tools:ignore="MissingConstraints"
         tools:layout_editor_absoluteX="109dp"
@@ -110,4 +111,17 @@ tools:context=".ui.activity.splash.SplashActivity">
         android:visibility="gone"
         app:constraint_referenced_ids="choose_language,textView5" />
 
+    <!--        Added by Manisha Date-14/10/2022
+           Reason - To show "Powered by Adyant" at bottom -->
+<!--    <TextView-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="match_parent"-->
+<!--        android:foregroundGravity="center"-->
+<!--        android:gravity="bottom"-->
+<!--        android:paddingBottom="10dp"-->
+<!--        android:text="@string/powered_by_adyant"-->
+<!--        android:textColor="#000000"-->
+<!--        android:textSize="14dp"-->
+<!--        android:textStyle="bold" />-->
+    <!--        End of added code-->
 </RelativeLayout>

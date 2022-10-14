@@ -294,7 +294,7 @@
            Issue - 4ch-27
            Reason - When email field is empty, proper message should display-->
    <string name="email_required">Please enter Email address</string>
-
+    <string name="powered_by_adyant">Powered by Adyant</string>
     <string name="ok">OK</string>
     <string name="login_out_success">Logged in Successfully!</string>
     <string name="profile_updated">Profile Updated!</string>

@@ -249,4 +249,23 @@
         app:layout_constraintEnd_toEndOf="@+id/tv_registerry"
         app:layout_constraintStart_toStartOf="@+id/tv_loginn"
         android:visibility="gone"/>
+
+    <!--        Added by Manisha Date-14/10/2022
+           Reason - To show "Powered by Adyant" at bottom -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_marginTop="48dp"
+        android:foregroundGravity="center"
+        android:gravity="bottom"
+        android:paddingBottom="10dp"
+        android:text="@string/powered_by_adyant"
+        android:textColor="#000000"
+        android:textSize="14dp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+<!--    Ed of added code-->
 </androidx.constraintlayout.widget.ConstraintLayout>

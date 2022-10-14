@@ -25,6 +25,21 @@
         android:textAlignment="textStart"
         app:headerLayout="@layout/nav_header_main"
         app:itemTextAppearance="@style/NavDrawerTextStyle"
-        app:menu="@menu/activity_main_drawer" />
+        app:menu="@menu/activity_main_drawer" >
 
+    <!--        Added by Manisha Date-14/10/2022
+            Reason - To show "Powered by Adyant" at bottom of menu drawer-->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textSize="16dp"
+        android:paddingBottom="@dimen/_10sdp"
+        android:textStyle="bold"
+        android:textColor="#9badc9"
+        android:layout_gravity="bottom"
+        android:text="@string/powered_by_adyant" />
+    <!--        End of added code-->
+
+    </com.google.android.material.navigation.NavigationView>
 </androidx.drawerlayout.widget.DrawerLayout>
