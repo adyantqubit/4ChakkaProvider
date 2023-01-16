@@ -16,12 +16,34 @@
 <!--        * Issue No - Chakka-129-->
 <!--        * Reason - Payment gateway integration-->
 <!--        */-->
-        <item
-            android:id="@+id/nav_withdraw"
-            android:title="@string/withdraw" />
+
+<!--        /**-->
+<!--        * Commented by Manisha date-15/01/2022-->
+<!--        * * Reason - To hide Withdraw money option from Menu&ndash;&gt;-->
+<!--        */-->
+
+<!--        <item-->
+<!--            android:id="@+id/nav_withdraw"-->
+<!--            android:title="@string/withdraw"-->
+<!--            />-->
+
+<!--        End of comment-->
+
 <!--        /**-->
 <!--        * End of code addition-->
 <!--        */-->
+
+    <!--    /**-->
+    <!--   * Added by Manisha on 15/01/2023-->
+    <!--   * Reason - To hide Withdraw money option from Menu-->
+    <!--   */-->
+        <item
+            android:id="@+id/nav_withdraw"
+            android:title="@string/withdraw"
+            android:visible="false"
+            />
+    <!--   End of Added code -->
+
         <item
             android:id="@+id/nav_summary"
             android:title="@string/summary" />
