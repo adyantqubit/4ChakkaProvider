@@ -265,7 +265,16 @@ public class MainActivity extends BaseActivity implements
 
         final Intent intent = new Intent(activity, service);
         //intent.putExtra(ChatHeadService.EXTRA_CUTOUT_SAFE_AREA, FloatingViewManager.findCutoutSafeArea(activity));
-        ContextCompat.startForegroundService(activity, intent);
+
+        /**
+         * Commented by Ashsish date-30/01/2023
+         * Reason - to hide floating icon service which was causing a problem that made
+         * user unable to interact with other apps
+         */
+        // ContextCompat.startForegroundService(activity, intent);
+        /**
+         * End of comment
+         */
     }
 
     @Override
