@@ -231,7 +231,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/_8sdp"
-                android:text="Login Using Social NetWorks"
+                android:text="Login Using Social NetWork"
                 android:textColor="#292828"
                 android:textSize="12dp" />
 
